@@ -1,0 +1,104 @@
+# version: 14
+# path: tools/ay-integrity/pyproject.toml
+# project: AyFondation/ay-integrity
+# requirements: AYI-TEC-400, AYI-TEC-410, AYI-TEC-420, AYI-TEC-430, AYI-FUN-300, AYI-TEC-120, AYI-TEC-110,
+#   AYI-TEC-320, AYI-TEC-330, AYI-TEC-440
+# Description: package definition, tool configuration and self-application of ay-integrity.
+
+[build-system]
+requires = ["hatchling>=1.27"]                 # PEP 639 licence fields
+build-backend = "hatchling.build"
+
+[project]
+name = "ay-integrity"
+version = "0.1.0"
+description = "Requirement traceability, contract coherence and relevant-test gates."
+requires-python = ">=3.12"
+license = "GPL-3.0-or-later"                      # AYI-TEC-440
+license-files = ["LICENSE"]
+dependencies = ["pytest>=8", "coverage>=7.4"]   # test integration (plugin, report)
+
+[project.optional-dependencies]
+js = ["tree-sitter>=0.23", "tree-sitter-javascript>=0.23"]
+layers = ["import-linter>=2.1"]
+mutation = ["mutmut>=3"]
+test = [                                          # own tests: every extra + test helpers
+    "pytest-cov>=5", "jsonschema>=4", "hatchling>=1.27", "hypothesis>=6",
+    "import-linter>=2.1", "tree-sitter>=0.23", "tree-sitter-javascript>=0.23", "mutmut>=3",
+    "playwright>=1.45",                           # browser fixture (AYI-FUN-330/340)
+    "pyyaml>=6",                                  # reads the CI workflow (AYI-TEC-300)
+]
+dev = ["ay-integrity[test]", "ruff", "mypy", "types-PyYAML"]
+
+[project.scripts]
+ayintegrity = "ayintegrity.cli:main"
+
+[project.entry-points.pytest11]
+ayintegrity = "ayintegrity.pytest_plugin"
+
+[project.entry-points."ayintegrity.extractors"]
+python = "ayintegrity.extractors.python:PythonExtractor"
+js-esm = "ayintegrity.extractors.js_esm:JsEsmExtractor"
+pydantic = "ayintegrity.extractors.pydantic:PydanticExtractor"
+fastapi = "ayintegrity.extractors.fastapi:FastAPIExtractor"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ayintegrity"]
+
+# Documents, Claude assets and templates live at the repository level (readable on the forge);
+# they are shipped inside the wheel and read through importlib.resources.
+[tool.hatch.build.targets.wheel.force-include]
+"docs" = "ayintegrity/_assets/docs"
+"claude" = "ayintegrity/_assets/claude"
+"templates" = "ayintegrity/_assets/templates"
+
+# --- ay-integrity applied to itself ---------------------------------------------
+[tool.ayintegrity]
+prefix = "AYI"
+
+[tool.ayintegrity.trace]
+requirements_dir = "requirements"
+code_paths = ["src", "pyproject.toml", "tests/fixtures/basic/pyproject.toml"]   # the fixture implements AYI-TEC-310
+test_paths = ["tests/unit", "tests/integration", "tests/functional"]   # tests/fixtures hold other projects (prefix XX)
+
+[tool.ayintegrity.components.tool]   # AYI-TEC-320: lines + branches of the tool ≥ 90 % (T040)
+paths = ["src/ayintegrity"]
+coverage_min = 90
+
+[tool.ayintegrity.layers]   # AYI-TEC-110: left may import right; `:` siblings may import each other
+"ayintegrity" = ["cli", "commands", "trace : graph : report : contracts : architecture", "core", "extractors"]
+
+# --- pytest -------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "--strict-markers --cov-config=pyproject.toml"   # subprocesses: same coverage settings (branch)
+markers = [
+    "unit: fast, isolated tests",
+    "integration: command-line or multi-module tests on fixture projects",
+    "functional: end-to-end scenarios",
+    "req(*ids): acceptance criteria proven by the test",
+]
+
+[tool.coverage.run]
+source = ["ayintegrity"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+explicit_package_bases = true
+exclude = ["tests/fixtures/"]                   # fixture projects: their own import roots                   # tests/ is a namespace package (tests.helpers)

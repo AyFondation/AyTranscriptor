@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- version: 13 | path: app/ui/index.html | project: AyFondation/AyTranscriptor | requirements: TR-TEC-280, TR-TEC-430, TR-FUN-270, TR-FUN-950, TR-FUN-150,
+     TR-FUN-250, TR-FUN-810, TR-FUN-830, TR-FUN-180, TR-FUN-280, TR-FUN-960, TR-FUN-980, TR-FUN-990, TR-FUN-840, TR-FUN-670
+     Description: page of the UI (markup only); styles in css/app.css, behaviour in the ES modules
+     of js/ (entry js/app.js), split from the validated prototype. Fixed texts carry the key of
+     their text (`data-t…`, tables in js/texts-*.js); the French shown here is replaced by the
+     text of the interface language when the page starts. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transcripteur — prototype</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" id="home" href="#/" title="Accueil" data-t-title="top.home"><span class="vh" data-t="top.home">Accueil</span><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="9" width="3" height="8" rx="1.5" fill="#2563eb"/><rect x="7" y="4" width="3" height="18" rx="1.5" fill="#2563eb"/><rect x="12" y="7" width="3" height="12" rx="1.5" fill="#e8590c"/><rect x="17" y="2" width="3" height="22" rx="1.5" fill="#e8590c"/><rect x="22" y="9" width="3" height="8" rx="1.5" fill="#16a34a"/></svg><span aria-hidden="true">Transcripteur</span></a>
+  <span class="place" id="place" tabindex="-1"></span>
+  <button class="ic bin" id="del" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <span class="flang" id="flang" hidden></span>
+  <div class="sp"></div>
+  <div class="lsw" id="lsw" role="group" aria-label="Langue de l’interface" data-t-label="top.language"><button data-ui="fr" lang="fr" aria-pressed="true">Français</button><button data-ui="en" lang="en" aria-pressed="false">English</button></div>
+  <button class="btn ghost" id="settings" title="Réglages" aria-label="Réglages" data-t-title="top.settings" data-t-label="top.settings"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <div class="tools" id="tools" hidden>
+    <span class="saved" id="saved"></span>
+    <button class="btn" id="undo" disabled title="Annuler (Ctrl+Z)" data-t-title="top.undoTitle"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl" data-t="top.undo">Annuler</span></button>
+    <button class="btn pri" id="export"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl" data-t="top.export">Télécharger</span></button>
+  </div>
+  <button class="btn close" id="close" hidden title="Fermer" aria-label="Fermer" data-t-title="top.close" data-t-label="top.close"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+</header>
+<p class="vh" id="announce" aria-live="polite"></p>
+
+<main>
+  <section class="screen" id="s-drop">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Déposer ou choisir un enregistrement" data-t-label="drop.label">
+      <div class="wave" id="wave1"></div>
+      <h1 id="drop-title" tabindex="-1" data-t="drop.title">Dépose ton enregistrement ici</h1>
+      <p data-t-html="drop.or">ou <u>clique pour choisir un fichier</u></p>
+      <p class="mut small">mp3, wav, m4a, ogg, flac, mp4…</p>
+      <input type="file" id="file" accept="audio/*,video/*" hidden>
+    </div>
+    <div class="picked" id="picked" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16a34a"/><path d="m7 12 3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="pname"></b><button class="link" id="change" data-t="drop.change">Changer</button></div>
+    <p class="err" id="err" hidden></p>
+    <fieldset class="count">
+      <legend data-t="count.legend">Combien de personnes parlent ?</legend>
+      <div class="opts" id="opts">
+        <button class="opt" data-n="?" aria-pressed="true" data-t="count.unknown">Je ne sais pas</button><button class="opt" data-n="2" aria-pressed="false">2</button><button class="opt" data-n="3" aria-pressed="false">3</button><button class="opt" data-n="4" aria-pressed="false">4</button><button class="opt" data-n="5+" aria-pressed="false" data-t="count.many">5 ou plus</button>
+      </div>
+    </fieldset>
+    <div class="go">
+      <button class="btn pri big" id="go" disabled data-t="drop.go">C'est parti</button>
+      <button class="link" id="demo" data-t="drop.example">Essayer avec un exemple</button>
+      <button class="link" id="resume" hidden></button>
+    </div>
+    <section class="jobs" id="jobs" hidden aria-labelledby="jobs-title">
+      <h2 class="sub" id="jobs-title" data-t="jobs.title">Tes enregistrements</h2>
+      <ul class="jlist" id="jlist"></ul>
+    </section>
+  </section>
+
+  <section class="screen" id="s-settings" hidden aria-labelledby="settings-title">
+    <h1 id="settings-title" tabindex="-1" data-t="settings.title">Réglages</h1>
+    <h2 class="sub" data-t="settings.models">Pour transformer la voix en texte</h2>
+    <p class="mut" data-t="settings.modelsHint">Ton choix servira pour les prochains enregistrements.</p>
+    <div class="models" id="models"></div>
+    <h2 class="sub" id="langs-title" data-t="settings.languageTitle">Langue des enregistrements</h2>
+    <p class="mut" data-t="settings.languageHint">Je trouve toute seule si on parle français ou anglais. Tu peux aussi la choisir.</p>
+    <div class="opts" id="langs" role="group" aria-labelledby="langs-title"></div>
+    <p class="err" id="merr" hidden></p>
+    <div class="acts2"><button class="btn" id="back" data-t="settings.back">Retour</button><button class="link" id="about" data-t="settings.about">À propos</button></div>
+  </section>
+
+  <section class="screen" id="s-about" hidden aria-labelledby="about-title">
+    <h1 id="about-title" tabindex="-1" data-t="about.title">À propos</h1>
+    <p id="appinfo"></p>
+    <div class="abar">
+      <input type="search" id="asearch" placeholder="Chercher un nom ou une licence" aria-label="Chercher un nom ou une licence" data-t-placeholder="about.search" data-t-label="about.search">
+      <a class="btn" id="sbom" download data-t="about.download">Télécharger la liste</a>
+    </div>
+    <div id="alist"></div>
+    <p class="mut" id="anone" hidden data-t="about.none">Rien ne correspond à ta recherche.</p>
+    <p class="err" id="aerr" hidden></p>
+    <button class="btn" id="aback" data-t="settings.back">Retour</button>
+  </section>
+
+  <section class="screen" id="s-work" hidden>
+    <div class="work">
+      <div class="wave" id="wave2"></div>
+      <h2 id="wtitle" tabindex="-1"><span id="wname"></span></h2>
+      <p class="mut" id="up" hidden data-t="work.sending">J'envoie le fichier…</p>
+      <p class="mut" id="again" hidden data-t="work.again">L’application a été arrêtée : je recommence ce travail depuis le début.</p>
+      <ol class="steps" id="steps"></ol>
+      <div class="bar"><i id="bar"></i></div>
+      <p class="dev" id="dev"></p>
+      <p class="mut small" data-t="work.elsewhere">Tu peux faire autre chose : la page affichera le texte dès que c'est prêt.</p>
+      <button class="btn" id="cancel" data-t="work.cancel">Arrêter</button>
+      <div class="werr" id="werr" hidden><p class="err" id="wmsg"></p><button class="btn pri" id="wback" data-t="work.back">Revenir à l'accueil</button></div>
+    </div>
+  </section>
+
+  <section class="edit" id="s-edit" hidden>
+    <div class="tip" id="tip">
+      <ol>
+        <li data-t-html="tip.1"><b>Écoute chaque voix</b> avec ▶ puis <b>écris le nom</b> de la personne.</li>
+        <li data-t-html="tip.2">Une phrase est à la mauvaise personne ? <b>Clique sur le nom</b> au-dessus, ou <b>sélectionne les mots</b> à la souris.</li>
+        <li data-t-html="tip.3">Deux voix sont la même personne ? <b>Donne-leur le même nom</b>.</li>
+        <li data-t-html="tip.4">Clique sur un mot pour écouter à cet endroit. <span class="lowmark">Souligné orange</span> = pas sûr : double-clic pour corriger.</li>
+      </ol>
+      <button class="btn" id="tipok" data-t="tip.ok">J'ai compris</button>
+    </div>
+    <p class="demo" id="demonote"></p>
+    <div class="people" id="people"></div>
+    <div class="tx" id="tx"></div>
+  </section>
+</main>
+
+<footer class="player" id="player" hidden>
+  <div class="pin">
+    <button class="pbtn" id="pbtn" aria-label="Lecture"></button>
+    <div class="pmid">
+      <div class="tl" id="tl" role="slider" tabindex="0" aria-label="Position dans l'enregistrement" data-t-label="player.position" aria-valuemin="0" aria-valuenow="0"><div id="tlsegs"></div><div class="ph" id="ph"></div></div>
+      <div class="prow"><span id="clock">0:00 / 0:00</span><span id="plabel"></span></div>
+    </div>
+    <button class="chain" id="chain" role="switch" aria-checked="false"><span class="track" aria-hidden="true"><i></i></span><span data-t="player.chain">Enchaîner les passages</span></button>
+    <button class="btn spd" id="spd" title="Vitesse de lecture" data-t-title="player.speed">1×</button>
+  </div>
+</footer>
+
+<div class="pick" id="pick" hidden role="dialog" aria-label="Choisir la personne" data-t-label="pick.label"></div>
+<div class="ovl" id="modal" hidden></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

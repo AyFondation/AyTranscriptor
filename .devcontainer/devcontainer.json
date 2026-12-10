@@ -1,0 +1,74 @@
+// =============================================================================
+// VS Code Dev Container Configuration
+// version: 8
+// path: .devcontainer/devcontainer.json
+// project: AyFondation/AyTranscriptor
+// Description: Dev container for AyTranscriptor (Python 3.13 FastAPI +
+//              transcription pipeline + ffmpeg + Claude Code CLI).
+//              v4: reset from AyBomVulnScan — dropped docker-outside-of-docker,
+//              host kube config mount and the docker/kubectl post-commands;
+//              added a named volume for the Hugging Face model cache so the
+//              Whisper / pyannote models survive container rebuilds.
+//              v5: postCreateCommand downloads the Playwright Chromium browser
+//              (UI tests, `pytest -m ui`).
+//              v6: postCreateCommand also installs tools/ay-integrity in editable mode
+//              (`ayintegrity` command + pytest plugin through its `pytest11` entry point).
+// =============================================================================
+{
+  "name": "AyTranscriptor Dev",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",
+    "args": {
+      "TARGETOS": "linux",
+      "TARGETARCH": "amd64",
+      "LOCAL_WORKSPACE_FOLDER": "${localWorkspaceFolder}"
+    }
+  },
+  "mounts": [
+    // Workspace bind (target == source, matches the WORKDIR build arg).
+    "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind,consistency=cached",
+    // Claude Code auth persistence (shared with host Claude Code).
+    "source=${localEnv:HOME}/.claude,target=/home/developer/.claude,type=bind,consistency=cached",
+    // Hugging Face model cache (models downloaded once, then offline-capable).
+    "source=aytranscriptor-hf-cache,target=/home/developer/.cache/huggingface,type=volume"
+  ],
+  "workspaceFolder": "${localWorkspaceFolder}",
+  "runArgs": ["--init", "--privileged=false", "--platform=linux/amd64"],
+
+  "containerEnv": {
+    "TZ": "Europe/Paris",
+    // Deployment-level override (see app/server/config.py): models in the cache volume.
+    "TRANSCRIPTOR_MODELS_DIR": "/home/developer/.cache/huggingface"
+  },
+
+  "postCreateCommand": "sudo python3.13 -m pip install --no-cache-dir --no-deps -e tools/ay-integrity && python3.13 -m playwright install chromium",
+
+  "remoteUser": "developer",
+  "updateRemoteUserUID": "on",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "python.defaultInterpreterPath": "/usr/bin/python3.13",
+        "python.terminal.activateEnvironment": true,
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.organizeImports.ruff": "explicit"
+          }
+        },
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true
+      }
+    }
+  }
+}

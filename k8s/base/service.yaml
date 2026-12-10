@@ -1,0 +1,16 @@
+# version: 3
+# path: k8s/base/service.yaml
+# project: AyFondation/AyTranscriptor
+# requirements: TR-TEC-680
+apiVersion: v1
+kind: Service
+metadata:
+  name: transcripteur
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: transcripteur
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http

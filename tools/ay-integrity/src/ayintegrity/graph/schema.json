@@ -1,0 +1,51 @@
+{
+ "$comment": "version: 2 | path: tools/ay-integrity/src/ayintegrity/graph/schema.json | project: AyFondation/ay-integrity | requirements: AYI-FUN-550, AYI-TEC-140 | JSON schema of graph.json.",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ayfondation/ay-integrity/graph.schema.json",
+ "title": "ay-integrity graph",
+ "type": "object",
+ "required": ["schema_version", "nodes", "edges"],
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {"type": "string", "pattern": "^1\\.[0-9]+$"},
+  "generated_by": {"type": "string"},
+  "nodes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "kind", "name", "path", "line", "attrs"],
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type": "string", "pattern": "^[a-z_]+:.+$"},
+     "kind": {
+      "type": "string",
+      "pattern": "^[a-z_]+$",
+      "description": "requirement, test, module, class, function, file, external, http_route, model, attribute; later ui_handler, client_call; plugins may add kinds"
+     },
+     "name": {"type": "string"},
+     "path": {"type": "string"},
+     "line": {"type": "integer", "minimum": 0},
+     "attrs": {"type": "object"}
+    }
+   }
+  },
+  "edges": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["source", "kind", "target", "attrs"],
+    "additionalProperties": false,
+    "properties": {
+     "source": {"type": "string"},
+     "target": {"type": "string"},
+     "kind": {
+      "type": "string",
+      "pattern": "^[a-z_]+$",
+      "description": "calls, implements, verifies, covers, handles, reads, writes, returns; later requests"
+     },
+     "attrs": {"type": "object"}
+    }
+   }
+  }
+ }
+}

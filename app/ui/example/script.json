@@ -1,0 +1,68 @@
+{
+  "about": "Source of the example (TR-FUN-160, TR-FUN-190): what each person says, in French and in English, and the synthetic voice that says it. Edited by hand; `make example-audio` builds from it the sound files (fr.ogg, en.ogg), example.json and app/ui/js/example-data.js. In a line, `spk` is the speaker the example shows (its deliberate mistakes included) and each part names the person really speaking: «Voix 4» is said by person A, like «Voix 1», and the end of the last passage too. A word starting with * is shown as uncertain.",
+  "voices": {
+    "fr": {
+      "dataset": "rhasspy/piper-voices",
+      "revision": "3aa81dc90fa03bbac332095ba85e1f705d495d13",
+      "models": {
+        "upmc": {
+          "model": "fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx",
+          "licence": "CC-BY-SA-4.0",
+          "attribution": "Piper voice fr_FR-upmc-medium, trained on the UPMC Pierre and Jessica corpora (MaryTTS project, Université Pierre et Marie Curie), CC BY-SA 4.0"
+        },
+        "siwis": {
+          "model": "fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx",
+          "licence": "CC-BY-4.0",
+          "attribution": "Piper voice fr_FR-siwis-medium, trained on the SIWIS French Speech Synthesis Database (University of Edinburgh), CC BY 4.0"
+        }
+      },
+      "people": {"A": ["upmc", 1], "B": ["siwis", 0], "C": ["upmc", 0]}
+    },
+    "en": {
+      "dataset": "rhasspy/piper-voices",
+      "revision": "3aa81dc90fa03bbac332095ba85e1f705d495d13",
+      "models": {
+        "vctk": {
+          "model": "en/en_GB/vctk/medium/en_GB-vctk-medium.onnx",
+          "licence": "CC-BY-4.0",
+          "attribution": "Piper voice en_GB-vctk-medium, trained on the CSTR VCTK Corpus (Yamagishi et al., University of Edinburgh), CC BY 4.0"
+        }
+      },
+      "people": {"A": ["vctk", 10], "B": ["vctk", 74], "C": ["vctk", 84]}
+    }
+  },
+  "lines": {
+    "fr": [
+      {"spk": "S0", "parts": [["A", "Bonjour à tous, merci d’être là. On fait le point sur le projet de l’atelier ce matin."]]},
+      {"spk": "S1", "parts": [["B", "Oui, alors de notre côté les essais sont terminés depuis jeudi."]]},
+      {"spk": "S1", "parts": [["B", "Par contre on a eu un souci avec le *capteur de la ligne deux."]]},
+      {"spk": "S0", "parts": [["A", "Quel genre de souci exactement ?"]]},
+      {"spk": "S2", "parts": [["C", "Il renvoyait des valeurs *incohérentes après une heure de fonctionnement. On pense que c’est la *température."]]},
+      {"spk": "S3", "parts": [["A", "D’accord. Est-ce qu’on a une idée du délai pour corriger ça ?"]]},
+      {"overlap": [
+        {"spk": "S1", "parts": [["B", "Deux semaines je pense."]]},
+        {"spk": "S2", "parts": [["C", "Non, plutôt trois."]]}
+      ]},
+      {"spk": "S2", "parts": [["C", "Il faut recommander une pièce chez le *fournisseur, et ils sont lents en ce moment."]]},
+      {"spk": "S1", "parts": [["B", "Je peux les appeler cet après-midi si tu veux."]]},
+      {"spk": "S3", "parts": [["A", "Très bien, fais-le. On se revoit vendredi pour décider."]]},
+      {"spk": "S2", "parts": [["C", "Parfait, je prépare le compte rendu."], ["A", "Merci à tous et bonne journée."]]}
+    ],
+    "en": [
+      {"spk": "S0", "parts": [["A", "Hello everyone, thanks for being here. Let’s see where we are with the workshop project this morning."]]},
+      {"spk": "S1", "parts": [["B", "Yes, so on our side the tests have been finished since Thursday."]]},
+      {"spk": "S1", "parts": [["B", "But we had a problem with the *sensor on line two."]]},
+      {"spk": "S0", "parts": [["A", "What kind of problem exactly?"]]},
+      {"spk": "S2", "parts": [["C", "It gave *inconsistent values after an hour of running. We think it’s the *temperature."]]},
+      {"spk": "S3", "parts": [["A", "All right. Do we have an idea of how long it will take to fix?"]]},
+      {"overlap": [
+        {"spk": "S1", "parts": [["B", "Two weeks I think."]]},
+        {"spk": "S2", "parts": [["C", "No, more like three."]]}
+      ]},
+      {"spk": "S2", "parts": [["C", "We have to order a new part from the *supplier, and they are slow at the moment."]]},
+      {"spk": "S1", "parts": [["B", "I can call them this afternoon if you like."]]},
+      {"spk": "S3", "parts": [["A", "Very good, do it. We’ll meet again on Friday to decide."]]},
+      {"spk": "S2", "parts": [["C", "Perfect, I’ll write the minutes."], ["A", "Thanks everyone and have a nice day."]]}
+    ]
+  }
+}

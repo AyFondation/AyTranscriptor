@@ -1,0 +1,131 @@
+# version: 2
+# path: .github/workflows/ci.yml
+# project: AyFondation/AyTranscriptor
+# requirements: TR-TEC-700, TR-TEC-710, TR-TEC-770, TR-TEC-650, TR-TEC-900
+# Description: continuous integration of the application: static analysis (ruff, mypy) and
+#              the integrity gates of ay-integrity (contracts, check, pytest with coverage,
+#              trace, report) on Python 3.13, with the pinned runtime libraries of the image
+#              (locks/cpu.txt). Real-model tests (`--models`) are not run: no model is
+#              downloaded by the CI. Any error fails the build (TR-TEC-700.1); every gate
+#              still runs after a failed one, so that the badge data (TR-TEC-900) tells the
+#              real state. On `main`, a separate job — the only one allowed to write — publishes
+#              that data alone on the `badges` branch, read by shields.io for the README.
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TYPESCRIPT_VERSION: "7.0.2"
+  CPU_INDEX: https://download.pytorch.org/whl/cpu
+
+jobs:
+  gates:
+    name: gates (Python 3.13)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"                # TR-TEC-650
+          cache: pip
+          cache-dependency-path: |
+            locks/cpu.txt
+            pyproject.toml
+            tools/ay-integrity/pyproject.toml
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Install toolchain (ffmpeg, graphviz, tsc)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg graphviz
+          npm install -g "typescript@${TYPESCRIPT_VERSION}"
+
+      - name: Install the application (pinned runtime, test and dev extras) and ay-integrity
+        id: install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r locks/cpu.txt
+          python -m pip install --extra-index-url "$CPU_INDEX" -e ".[test,dev]"
+          python -m pip install -e tools/ay-integrity
+          python -m playwright install --with-deps chromium
+
+      - name: ruff                             # TR-TEC-770
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+
+      - name: mypy                             # TR-TEC-770
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python -m mypy app
+
+      - name: ayintegrity contracts --check    # TR-TEC-700.1
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ayintegrity contracts --check
+
+      - name: ayintegrity check                # TR-TEC-700.1
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ayintegrity check
+
+      - name: pytest                           # TR-TEC-700.1, TR-TEC-710
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python -m pytest -rs --cov --cov-report=term
+
+      - name: ayintegrity trace                # TR-TEC-700.1 (matrix committed and up to date)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ayintegrity trace --check
+
+      - name: ayintegrity report               # TR-TEC-700.1, TR-TEC-710; badge data TR-TEC-900.2
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ayintegrity report --badges .badges
+
+      - name: Keep the badge data
+        if: ${{ !cancelled() && hashFiles('.badges/*.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: badges
+          path: .badges/*.json
+          retention-days: 7
+
+  badges:
+    name: publish the badge data (main)
+    needs: gates
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write                          # only this job writes: the `badges` branch
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: badges
+          path: badges
+
+      - name: Push the figures alone on the `badges` branch   # TR-TEC-900.2
+        working-directory: badges
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b badges
+          git add ./*.json
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Badge data of ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" badges

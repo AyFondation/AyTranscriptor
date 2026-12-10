@@ -1,0 +1,27 @@
+# version: 3
+# path: k8s/overlays/gpu/kustomization.yaml
+# project: AyFondation/AyTranscriptor
+# requirements: TR-TEC-680
+# Description: same as `local`, with the GPU image and one NVIDIA GPU.
+#   Requires the NVIDIA device plugin on the cluster.
+#   make image-gpu && make k8s-up OVERLAY=gpu
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: transcripteur
+
+resources:
+  - ../local
+
+images:
+  - name: aytranscriptor
+    newTag: gpu
+
+patches:
+  - target: {kind: Deployment, name: transcripteur}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/resources/limits/nvidia.com~1gpu
+        value: 1
+
+# Confidentiality lockdown: enable it in overlays/local (inherited here).

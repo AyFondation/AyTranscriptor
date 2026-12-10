@@ -1,0 +1,286 @@
+{
+ "schema_version": "1.0",
+ "generated_by": "ayintegrity graph — do not edit by hand",
+ "nodes": [
+  {
+   "id": "class:demo.Layers",
+   "kind": "class",
+   "name": "Layers",
+   "path": "src/demo.py",
+   "line": 22,
+   "attrs": {
+    "public": true
+   }
+  },
+  {
+   "id": "file:src/ui/index.html",
+   "kind": "file",
+   "name": "src/ui/index.html",
+   "path": "src/ui/index.html",
+   "line": 1,
+   "attrs": {}
+  },
+  {
+   "id": "function:demo.Layers.check",
+   "kind": "function",
+   "name": "Layers.check",
+   "path": "src/demo.py",
+   "line": 28,
+   "attrs": {
+    "public": true,
+    "signature": "(self) -> bool"
+   }
+  },
+  {
+   "id": "function:demo._helper",
+   "kind": "function",
+   "name": "_helper",
+   "path": "src/demo.py",
+   "line": 18,
+   "attrs": {
+    "public": false,
+    "signature": "() -> str"
+   }
+  },
+  {
+   "id": "function:demo.run",
+   "kind": "function",
+   "name": "run",
+   "path": "src/demo.py",
+   "line": 10,
+   "attrs": {
+    "public": true,
+    "signature": "() -> str"
+   }
+  },
+  {
+   "id": "function:src/ui/app.js::answer",
+   "kind": "function",
+   "name": "answer",
+   "path": "src/ui/app.js",
+   "line": 10,
+   "attrs": {
+    "public": true
+   }
+  },
+  {
+   "id": "function:src/ui/app.js::helper",
+   "kind": "function",
+   "name": "helper",
+   "path": "src/ui/app.js",
+   "line": 14,
+   "attrs": {
+    "public": false
+   }
+  },
+  {
+   "id": "module:demo",
+   "kind": "module",
+   "name": "demo",
+   "path": "src/demo.py",
+   "line": 1,
+   "attrs": {}
+  },
+  {
+   "id": "module:src/ui/app.js",
+   "kind": "module",
+   "name": "src/ui/app.js",
+   "path": "src/ui/app.js",
+   "line": 1,
+   "attrs": {}
+  },
+  {
+   "id": "requirement:XX-FUN-100",
+   "kind": "requirement",
+   "name": "XX-FUN-100",
+   "path": "requirements/functional/FUN-100-demo.md",
+   "line": 4,
+   "attrs": {
+    "title": "Demo feature",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:XX-FUN-110",
+   "kind": "requirement",
+   "name": "XX-FUN-110",
+   "path": "requirements/functional/FUN-100-demo.md",
+   "line": 13,
+   "attrs": {
+    "title": "Multi-line requirement",
+    "status": "approved",
+    "priority": "should",
+    "parent": "XX-FUN-100"
+   }
+  },
+  {
+   "id": "requirement:XX-FUN-120",
+   "kind": "requirement",
+   "name": "XX-FUN-120",
+   "path": "requirements/functional/FUN-100-demo.md",
+   "line": 28,
+   "attrs": {
+    "title": "Old behaviour",
+    "status": "deprecated",
+    "priority": "could",
+    "parent": "XX-FUN-100"
+   }
+  },
+  {
+   "id": "requirement:XX-TEC-100",
+   "kind": "requirement",
+   "name": "XX-TEC-100",
+   "path": "requirements/technical/TEC-100-demo.md",
+   "line": 4,
+   "attrs": {
+    "title": "Demo architecture",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "test:tests/test_demo.py::TestLayers::test_layers",
+   "kind": "test",
+   "name": "tests/test_demo.py::TestLayers::test_layers",
+   "path": "tests/test_demo.py",
+   "line": 21,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/test_demo.py::test_answer",
+   "kind": "test",
+   "name": "tests/test_demo.py::test_answer",
+   "path": "tests/test_demo.py",
+   "line": 15,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/test_end_to_end.py::test_demo_end_to_end",
+   "kind": "test",
+   "name": "tests/test_end_to_end.py::test_demo_end_to_end",
+   "path": "tests/test_end_to_end.py",
+   "line": 13,
+   "attrs": {
+    "levels": [
+     "functional"
+    ]
+   }
+  }
+ ],
+ "edges": [
+  {
+   "source": "class:demo.Layers",
+   "kind": "implements",
+   "target": "requirement:XX-TEC-100",
+   "attrs": {}
+  },
+  {
+   "source": "file:src/ui/index.html",
+   "kind": "implements",
+   "target": "requirement:XX-FUN-100",
+   "attrs": {}
+  },
+  {
+   "source": "function:demo.Layers.check",
+   "kind": "implements",
+   "target": "requirement:XX-TEC-100",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:demo._helper",
+   "kind": "implements",
+   "target": "requirement:XX-FUN-100",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:demo.run",
+   "kind": "calls",
+   "target": "function:demo._helper",
+   "attrs": {}
+  },
+  {
+   "source": "function:demo.run",
+   "kind": "implements",
+   "target": "requirement:XX-FUN-110",
+   "attrs": {}
+  },
+  {
+   "source": "function:src/ui/app.js::answer",
+   "kind": "calls",
+   "target": "function:src/ui/app.js::helper",
+   "attrs": {}
+  },
+  {
+   "source": "function:src/ui/app.js::answer",
+   "kind": "implements",
+   "target": "requirement:XX-FUN-110",
+   "attrs": {}
+  },
+  {
+   "source": "function:src/ui/app.js::helper",
+   "kind": "implements",
+   "target": "requirement:XX-FUN-110",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "module:demo",
+   "kind": "implements",
+   "target": "requirement:XX-FUN-100",
+   "attrs": {}
+  },
+  {
+   "source": "module:src/ui/app.js",
+   "kind": "implements",
+   "target": "requirement:XX-FUN-110",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/test_demo.py::TestLayers::test_layers",
+   "kind": "verifies",
+   "target": "requirement:XX-TEC-100",
+   "attrs": {
+    "criteria": [
+     "XX-TEC-100.1"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/test_demo.py::test_answer",
+   "kind": "verifies",
+   "target": "requirement:XX-FUN-110",
+   "attrs": {
+    "criteria": [
+     "XX-FUN-110.1",
+     "XX-FUN-110.2"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/test_end_to_end.py::test_demo_end_to_end",
+   "kind": "verifies",
+   "target": "requirement:XX-FUN-100",
+   "attrs": {
+    "criteria": [
+     "XX-FUN-100.1"
+    ]
+   }
+  }
+ ]
+}

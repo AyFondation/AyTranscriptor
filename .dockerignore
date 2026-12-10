@@ -1,0 +1,17 @@
+# version: 6
+# path: .dockerignore
+# project: AyFondation/AyTranscriptor
+# requirements: TR-TEC-450
+# Description: allow-list build context for docker/Dockerfile — only the app code,
+#   pyproject.toml, the lock files (locks/) and the model catalogue models.toml are sent, so .env, recordings,
+#   transcripts and models can never end up in an image. The dev container (same context) also reads the dependency lists
+#   of ay-integrity.
+
+**
+!pyproject.toml
+!models.toml
+!locks/
+!app/
+!tools/ay-integrity/pyproject.toml
+**/__pycache__
+**/*.py[cod]

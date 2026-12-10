@@ -1,0 +1,15 @@
+# version: 3
+# path: k8s/components/offline/networkpolicy.yaml
+# project: AyFondation/AyTranscriptor
+# requirements: TR-TEC-680, TR-TEC-480
+# Description: deny every outbound connection of the app pod; inbound (UI/API) unchanged.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: transcripteur-deny-egress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: transcripteur
+  policyTypes: ["Egress"]
+  egress: []

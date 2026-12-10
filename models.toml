@@ -1,0 +1,82 @@
+# version: 4
+# path: models.toml
+# project: AyFondation/AyTranscriptor
+# requirements: TR-TEC-370, TR-TEC-390
+# Description: catalogue of the models the application can use, one entry per model, for
+#   every role (speech, alignment, diarization). Each model is loaded at its pinned revision
+#   (commit hash of the Hugging Face repository), never at a moving reference; exactly one
+#   default per role. Revisions and licences read from the public Hugging Face API on
+#   2026-12-08 (wav2vec2-en: 2026-12-09). Labels and descriptions, in French and in English
+#   (`_en`), are shown in the «Réglages» screen (TR-FUN-270, TR-FUN-960). Alignment models have a language: one default per language.
+
+[[model]]
+key = "large-v3"
+role = "speech"
+hf_id = "Systran/faster-whisper-large-v3"
+revision = "edaa852ec7e145841d8ffdb056a99866b5f0a478"
+licence = "MIT"
+label = "Très précis"
+description = "Le plus précis, mais plus lent"
+label_en = "Very accurate"
+description_en = "The most accurate, but slower"
+
+[[model]]
+key = "large-v3-turbo"
+role = "speech"
+hf_id = "dropbox-dash/faster-whisper-large-v3-turbo"
+revision = "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf"
+licence = "MIT"
+label = "Rapide"
+description = "Presque aussi précis, et bien plus rapide"
+label_en = "Fast"
+description_en = "Almost as accurate, and much faster"
+default = true
+
+[[model]]
+key = "medium"
+role = "speech"
+hf_id = "Systran/faster-whisper-medium"
+revision = "08e178d48790749d25932bbc082711ddcfdfbc4f"
+licence = "MIT"
+label = "Léger"
+description = "Pour les petits ordinateurs, un peu moins précis"
+label_en = "Light"
+description_en = "For small computers, a bit less accurate"
+
+[[model]]
+key = "wav2vec2-fr"
+role = "alignment"
+hf_id = "jonatasgrosman/wav2vec2-large-xlsr-53-french"
+revision = "7c79e105a6525d38e1e69f640b974b4a679723cc"
+licence = "Apache-2.0"
+label = "Calage des mots"
+description = "Place chaque mot au bon moment dans le son"
+label_en = "Word timing"
+description_en = "Puts each word at the right moment in the sound"
+default = true
+language = "fr"
+
+[[model]]
+key = "wav2vec2-en"
+role = "alignment"
+hf_id = "facebook/wav2vec2-base-960h"
+revision = "22aad52d435eb6dbaf354bdad9b0da84ce7d6156"
+licence = "Apache-2.0"
+label = "Calage des mots (anglais)"
+description = "Place chaque mot anglais au bon moment dans le son"
+label_en = "Word timing (English)"
+description_en = "Puts each English word at the right moment in the sound"
+default = true
+language = "en"
+
+[[model]]
+key = "community-1"
+role = "diarization"
+hf_id = "pyannote/speaker-diarization-community-1"
+revision = "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee"
+licence = "CC-BY-4.0"
+label = "Séparation des voix"
+description = "Reconnaît qui parle, et à quel moment"
+label_en = "Voice separation"
+description_en = "Recognises who is speaking, and when"
+default = true

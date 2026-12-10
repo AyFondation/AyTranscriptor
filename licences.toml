@@ -1,0 +1,62 @@
+# version: 5
+# path: licences.toml
+# project: AyFondation/AyTranscriptor
+# requirements: TR-TEC-800
+# Description: licences of Python libraries compatible with the application's licence
+#   (GPL-3.0-or-later), as SPDX identifiers — from the FSF list of GPL-compatible free
+#   software licences. `tests/test_licences_compatible.py` fails when a library of the
+#   inventory has a licence outside this list; a library declaring no licence is reported
+#   for review. Adding a licence or an exception here is an owner decision.
+#   v2: exception for regex (owner decision 2026-12-09).
+#   v3: NVIDIA GPU runtime as system libraries (owner decision 2026-12-09).
+#   v4: CC-BY-4.0, licence of the Piper voices of the example (owner decision 2026-12-10).
+#   v5: CC-BY-SA-4.0, licence of the upmc voices of the example (owner decision 2026-12-10).
+
+compatible = [
+    "0BSD",
+    "Apache-2.0",
+    "BSD",                 # trove classifier "BSD License": every BSD variant is compatible
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC-BY-4.0",           # FSF: compatible with GPLv3 (voices of the example, TR-FUN-190)
+    "CC-BY-SA-4.0",        # FSF: one-way compatible with GPLv3 (voices of the example)
+    "CC0-1.0",
+    "GPL-2.0-or-later",
+    "GPL-3.0-only",
+    "GPL-3.0-or-later",
+    "HPND",
+    "ISC",
+    "LGPL-2.1-or-later",
+    "LGPL-3.0-only",
+    "LGPL-3.0-or-later",
+    "MIT",
+    "MIT-CMU",
+    "MPL-2.0",
+    "PSF-2.0",
+    "Python-2.0",
+    "Unlicense",
+    "Zlib",
+]
+
+# A library whose licence is outside the list, accepted by the owner for one exact version,
+# the one of the lock files (locks/, what the image ships): when a lock moves to another
+# version, the check fails again until the new version is reviewed.
+[[exception]]
+name = "regex"
+version = "2026.12.8"
+licence = "Apache-2.0 AND CNRI-Python"
+reason = """Owner decision 2026-12-09. Pulled by transformers and nltk (pipeline), cannot be
+removed. The CNRI-Python part covers code derived from Python's own regular expression engine;
+the library is used unmodified."""
+
+# Libraries of the system the application runs on, not part of the application: the GPU
+# runtime that torch installs as wheels in the GPU image (CUDA, cuDNN, cuBLAS, NCCL…). Accepted
+# whatever their licence under the GPL's System Libraries exception (GPLv3 section 1); listed in
+# the inventory with their versions (TR-TEC-690.2). Shell-style patterns on package names.
+[system]
+packages = ["nvidia-*-cu12"]
+reason = """Owner decision 2026-12-09. NVIDIA's CUDA runtime and libraries, needed by torch and
+CTranslate2 to use the GPU; they come with the hardware's driver stack, the application only
+calls them and does not modify them."""
+

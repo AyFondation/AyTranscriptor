@@ -1,0 +1,21 @@
+# ayintegrity-template: version: 1 | path: tools/ay-integrity/templates/pyproject-section.toml | project: AyFondation/ay-integrity
+
+# --- ay-integrity: requirements, traceability, contracts (`ayintegrity docs configuration`) ---
+[tool.ayintegrity]
+prefix = "{prefix}"
+
+[tool.ayintegrity.trace]
+requirements_dir = "requirements"
+code_paths = {code_paths}
+test_paths = {test_paths}
+
+# [tool.ayintegrity.contracts]              # `ayintegrity contracts` (R011)
+# openapi_app = "app.main:create_app"
+# openapi_file = "contracts/openapi.json"
+# js_contracts = "ui/contracts.js"
+
+# [tool.ayintegrity.layers]                 # left may import right, never the reverse (R020)
+# "app" = ["api", "services", "models"]
+
+# [tool.ayintegrity.rules]                  # severity overrides while adopting existing code
+# T020 = "warning"

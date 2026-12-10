@@ -1,0 +1,3602 @@
+{
+ "schema_version": "1.0",
+ "generated_by": "ayintegrity graph — do not edit by hand",
+ "nodes": [
+  {
+   "id": "class:app.server.config.Settings",
+   "kind": "class",
+   "name": "Settings",
+   "path": "app/server/config.py",
+   "line": 39,
+   "attrs": {
+    "public": true
+   }
+  },
+  {
+   "id": "class:app.server.config._RejectSecrets",
+   "kind": "class",
+   "name": "_RejectSecrets",
+   "path": "app/server/config.py",
+   "line": 121,
+   "attrs": {
+    "public": false
+   }
+  },
+  {
+   "id": "external:ValueError",
+   "kind": "external",
+   "name": "ValueError",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "external:app.server.config.Settings.model_fields.items",
+   "kind": "external",
+   "name": "app.server.config.Settings.model_fields.items",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "external:fastapi.FastAPI",
+   "kind": "external",
+   "name": "fastapi.FastAPI",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "external:fastapi.staticfiles.StaticFiles",
+   "kind": "external",
+   "name": "fastapi.staticfiles.StaticFiles",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "external:httpx.ASGITransport",
+   "kind": "external",
+   "name": "httpx.ASGITransport",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "external:httpx.AsyncClient",
+   "kind": "external",
+   "name": "httpx.AsyncClient",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "external:isinstance",
+   "kind": "external",
+   "name": "isinstance",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "external:list",
+   "kind": "external",
+   "name": "list",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "external:pytest.fixture",
+   "kind": "external",
+   "name": "pytest.fixture",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "external:sorted",
+   "kind": "external",
+   "name": "sorted",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "external:str",
+   "kind": "external",
+   "name": "str",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "external:super",
+   "kind": "external",
+   "name": "super",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "external:tests.helpers.isolate_environment",
+   "kind": "external",
+   "name": "tests.helpers.isolate_environment",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "external:tests.helpers.make_settings",
+   "kind": "external",
+   "name": "tests.helpers.make_settings",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "external:uvicorn.run",
+   "kind": "external",
+   "name": "uvicorn.run",
+   "path": "",
+   "line": 0,
+   "attrs": {}
+  },
+  {
+   "id": "file:app/ui/index.html",
+   "kind": "file",
+   "name": "app/ui/index.html",
+   "path": "app/ui/index.html",
+   "line": 2,
+   "attrs": {}
+  },
+  {
+   "id": "function:app.server.__main__.main",
+   "kind": "function",
+   "name": "main",
+   "path": "app/server/__main__.py",
+   "line": 15,
+   "attrs": {
+    "public": true,
+    "signature": "() -> None"
+   }
+  },
+  {
+   "id": "function:app.server.config.Settings.settings_customise_sources",
+   "kind": "function",
+   "name": "Settings.settings_customise_sources",
+   "path": "app/server/config.py",
+   "line": 75,
+   "attrs": {
+    "public": true,
+    "signature": "(cls, settings_cls: type[BaseSettings], init_settings: PydanticBaseSettingsSource, env_settings: PydanticBaseSettingsSource, dotenv_settings: PydanticBaseSettingsSource, file_secret_settings: PydanticBaseSettingsSource) -> tuple[PydanticBaseSettingsSource, ...]"
+   }
+  },
+  {
+   "id": "function:app.server.config._RejectSecrets.__call__",
+   "kind": "function",
+   "name": "_RejectSecrets.__call__",
+   "path": "app/server/config.py",
+   "line": 136,
+   "attrs": {
+    "public": false,
+    "signature": "(self) -> dict[str, Any]"
+   }
+  },
+  {
+   "id": "function:app.server.config._RejectSecrets.__init__",
+   "kind": "function",
+   "name": "_RejectSecrets.__init__",
+   "path": "app/server/config.py",
+   "line": 124,
+   "attrs": {
+    "public": false,
+    "signature": "(self, source: PydanticBaseSettingsSource) -> None"
+   }
+  },
+  {
+   "id": "function:app.server.config._RejectSecrets.get_field_value",
+   "kind": "function",
+   "name": "_RejectSecrets.get_field_value",
+   "path": "app/server/config.py",
+   "line": 133,
+   "attrs": {
+    "public": false,
+    "signature": "(self, field: FieldInfo, field_name: str) -> tuple[Any, str, bool]"
+   }
+  },
+  {
+   "id": "function:app.server.config._field_env_name",
+   "kind": "function",
+   "name": "_field_env_name",
+   "path": "app/server/config.py",
+   "line": 96,
+   "attrs": {
+    "public": false,
+    "signature": "(name: str) -> str"
+   }
+  },
+  {
+   "id": "function:app.server.config.env_var_names",
+   "kind": "function",
+   "name": "env_var_names",
+   "path": "app/server/config.py",
+   "line": 113,
+   "attrs": {
+    "public": true,
+    "signature": "() -> set[str]"
+   }
+  },
+  {
+   "id": "function:app.server.config.get_settings",
+   "kind": "function",
+   "name": "get_settings",
+   "path": "app/server/config.py",
+   "line": 147,
+   "attrs": {
+    "public": true,
+    "signature": "() -> Settings"
+   }
+  },
+  {
+   "id": "function:app.server.config.secret_names",
+   "kind": "function",
+   "name": "secret_names",
+   "path": "app/server/config.py",
+   "line": 101,
+   "attrs": {
+    "public": true,
+    "signature": "() -> set[str]"
+   }
+  },
+  {
+   "id": "function:app.server.main.create_app",
+   "kind": "function",
+   "name": "create_app",
+   "path": "app/server/main.py",
+   "line": 20,
+   "attrs": {
+    "public": true,
+    "signature": "(settings: Settings | None=None) -> FastAPI"
+   }
+  },
+  {
+   "id": "function:conftest._clean_env",
+   "kind": "function",
+   "name": "_clean_env",
+   "path": "tests/conftest.py",
+   "line": 23,
+   "attrs": {
+    "public": false,
+    "signature": "(monkeypatch: pytest.MonkeyPatch) -> None"
+   }
+  },
+  {
+   "id": "function:conftest.app",
+   "kind": "function",
+   "name": "app",
+   "path": "tests/conftest.py",
+   "line": 37,
+   "attrs": {
+    "public": true,
+    "signature": "(settings: Settings) -> FastAPI"
+   }
+  },
+  {
+   "id": "function:conftest.client",
+   "kind": "function",
+   "name": "client",
+   "path": "tests/conftest.py",
+   "line": 46,
+   "attrs": {
+    "public": true,
+    "signature": "async (app: FastAPI) -> AsyncIterator[httpx.AsyncClient]"
+   }
+  },
+  {
+   "id": "function:conftest.settings",
+   "kind": "function",
+   "name": "settings",
+   "path": "tests/conftest.py",
+   "line": 28,
+   "attrs": {
+    "public": true,
+    "signature": "(tmp_path: Path) -> Settings"
+   }
+  },
+  {
+   "id": "function:helpers.isolate_environment",
+   "kind": "function",
+   "name": "isolate_environment",
+   "path": "tests/helpers.py",
+   "line": 33,
+   "attrs": {
+    "public": true,
+    "signature": "(monkeypatch: pytest.MonkeyPatch) -> None"
+   }
+  },
+  {
+   "id": "function:helpers.make_settings",
+   "kind": "function",
+   "name": "make_settings",
+   "path": "tests/helpers.py",
+   "line": 19,
+   "attrs": {
+    "public": true,
+    "signature": "(base: Path, **overrides: Any) -> Settings"
+   }
+  },
+  {
+   "id": "http_route:GET /api/health",
+   "kind": "http_route",
+   "name": "GET /api/health",
+   "path": "",
+   "line": 0,
+   "attrs": {
+    "method": "GET",
+    "path": "/api/health",
+    "operation_id": "health_api_health_get"
+   }
+  },
+  {
+   "id": "module:app",
+   "kind": "module",
+   "name": "app",
+   "path": "app/__init__.py",
+   "line": 1,
+   "attrs": {}
+  },
+  {
+   "id": "module:app.server",
+   "kind": "module",
+   "name": "app.server",
+   "path": "app/server/__init__.py",
+   "line": 1,
+   "attrs": {}
+  },
+  {
+   "id": "module:app.server.__main__",
+   "kind": "module",
+   "name": "app.server.__main__",
+   "path": "app/server/__main__.py",
+   "line": 1,
+   "attrs": {}
+  },
+  {
+   "id": "module:app.server.config",
+   "kind": "module",
+   "name": "app.server.config",
+   "path": "app/server/config.py",
+   "line": 1,
+   "attrs": {}
+  },
+  {
+   "id": "module:app.server.main",
+   "kind": "module",
+   "name": "app.server.main",
+   "path": "app/server/main.py",
+   "line": 1,
+   "attrs": {}
+  },
+  {
+   "id": "module:app/ui/js/contracts.js",
+   "kind": "module",
+   "name": "app/ui/js/contracts.js",
+   "path": "app/ui/js/contracts.js",
+   "line": 1,
+   "attrs": {}
+  },
+  {
+   "id": "module:conftest",
+   "kind": "module",
+   "name": "conftest",
+   "path": "tests/conftest.py",
+   "line": 1,
+   "attrs": {}
+  },
+  {
+   "id": "module:helpers",
+   "kind": "module",
+   "name": "helpers",
+   "path": "tests/helpers.py",
+   "line": 1,
+   "attrs": {}
+  },
+  {
+   "id": "requirement:TR-FUN-100",
+   "kind": "requirement",
+   "name": "TR-FUN-100",
+   "path": "requirements/functional/FUN-100-import.md",
+   "line": 4,
+   "attrs": {
+    "title": "Import a recording",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-110",
+   "kind": "requirement",
+   "name": "TR-FUN-110",
+   "path": "requirements/functional/FUN-100-import.md",
+   "line": 15,
+   "attrs": {
+    "title": "Choose a file",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-100"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-120",
+   "kind": "requirement",
+   "name": "TR-FUN-120",
+   "path": "requirements/functional/FUN-100-import.md",
+   "line": 31,
+   "attrs": {
+    "title": "Reject files that are not recordings",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-100"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-130",
+   "kind": "requirement",
+   "name": "TR-FUN-130",
+   "path": "requirements/functional/FUN-100-import.md",
+   "line": 49,
+   "attrs": {
+    "title": "Show the chosen file",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-100"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-140",
+   "kind": "requirement",
+   "name": "TR-FUN-140",
+   "path": "requirements/functional/FUN-100-import.md",
+   "line": 63,
+   "attrs": {
+    "title": "State how many people speak",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-100"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-150",
+   "kind": "requirement",
+   "name": "TR-FUN-150",
+   "path": "requirements/functional/FUN-100-import.md",
+   "line": 78,
+   "attrs": {
+    "title": "Start the processing",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-100"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-160",
+   "kind": "requirement",
+   "name": "TR-FUN-160",
+   "path": "requirements/functional/FUN-100-import.md",
+   "line": 92,
+   "attrs": {
+    "title": "Try with an example",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-FUN-100"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-170",
+   "kind": "requirement",
+   "name": "TR-FUN-170",
+   "path": "requirements/functional/FUN-100-import.md",
+   "line": 110,
+   "attrs": {
+    "title": "Limit the upload size",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-FUN-100"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-200",
+   "kind": "requirement",
+   "name": "TR-FUN-200",
+   "path": "requirements/functional/FUN-200-processing.md",
+   "line": 4,
+   "attrs": {
+    "title": "Follow the processing",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-210",
+   "kind": "requirement",
+   "name": "TR-FUN-210",
+   "path": "requirements/functional/FUN-200-processing.md",
+   "line": 15,
+   "attrs": {
+    "title": "Progress steps",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-200"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-220",
+   "kind": "requirement",
+   "name": "TR-FUN-220",
+   "path": "requirements/functional/FUN-200-processing.md",
+   "line": 34,
+   "attrs": {
+    "title": "Live updates",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-200"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-230",
+   "kind": "requirement",
+   "name": "TR-FUN-230",
+   "path": "requirements/functional/FUN-200-processing.md",
+   "line": 47,
+   "attrs": {
+    "title": "Hardware message",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-200"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-240",
+   "kind": "requirement",
+   "name": "TR-FUN-240",
+   "path": "requirements/functional/FUN-200-processing.md",
+   "line": 62,
+   "attrs": {
+    "title": "Stop the processing",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-200"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-250",
+   "kind": "requirement",
+   "name": "TR-FUN-250",
+   "path": "requirements/functional/FUN-200-processing.md",
+   "line": 75,
+   "attrs": {
+    "title": "Processing errors",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-200"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-260",
+   "kind": "requirement",
+   "name": "TR-FUN-260",
+   "path": "requirements/functional/FUN-200-processing.md",
+   "line": 90,
+   "attrs": {
+    "title": "Leave and come back",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-FUN-200"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-270",
+   "kind": "requirement",
+   "name": "TR-FUN-270",
+   "path": "requirements/functional/FUN-200-processing.md",
+   "line": 103,
+   "attrs": {
+    "title": "Choose the transcription model",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-200"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-300",
+   "kind": "requirement",
+   "name": "TR-FUN-300",
+   "path": "requirements/functional/FUN-300-review.md",
+   "line": 4,
+   "attrs": {
+    "title": "Review the transcript",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-310",
+   "kind": "requirement",
+   "name": "TR-FUN-310",
+   "path": "requirements/functional/FUN-300-review.md",
+   "line": 15,
+   "attrs": {
+    "title": "Bubbles",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-300"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-320",
+   "kind": "requirement",
+   "name": "TR-FUN-320",
+   "path": "requirements/functional/FUN-300-review.md",
+   "line": 31,
+   "attrs": {
+    "title": "Speaker colours",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-300"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-330",
+   "kind": "requirement",
+   "name": "TR-FUN-330",
+   "path": "requirements/functional/FUN-300-review.md",
+   "line": 45,
+   "attrs": {
+    "title": "Overlap zones",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-300"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-340",
+   "kind": "requirement",
+   "name": "TR-FUN-340",
+   "path": "requirements/functional/FUN-300-review.md",
+   "line": 60,
+   "attrs": {
+    "title": "Uncertain and corrected words",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-300"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-350",
+   "kind": "requirement",
+   "name": "TR-FUN-350",
+   "path": "requirements/functional/FUN-300-review.md",
+   "line": 74,
+   "attrs": {
+    "title": "First-use tips",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-FUN-300"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-360",
+   "kind": "requirement",
+   "name": "TR-FUN-360",
+   "path": "requirements/functional/FUN-300-review.md",
+   "line": 87,
+   "attrs": {
+    "title": "Editor header",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-300"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-400",
+   "kind": "requirement",
+   "name": "TR-FUN-400",
+   "path": "requirements/functional/FUN-400-speakers.md",
+   "line": 4,
+   "attrs": {
+    "title": "Identify speakers",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-410",
+   "kind": "requirement",
+   "name": "TR-FUN-410",
+   "path": "requirements/functional/FUN-400-speakers.md",
+   "line": 15,
+   "attrs": {
+    "title": "People bar",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-400"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-420",
+   "kind": "requirement",
+   "name": "TR-FUN-420",
+   "path": "requirements/functional/FUN-400-speakers.md",
+   "line": 29,
+   "attrs": {
+    "title": "Rename a speaker",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-400"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-430",
+   "kind": "requirement",
+   "name": "TR-FUN-430",
+   "path": "requirements/functional/FUN-400-speakers.md",
+   "line": 42,
+   "attrs": {
+    "title": "Merge by giving the same name",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-400"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-440",
+   "kind": "requirement",
+   "name": "TR-FUN-440",
+   "path": "requirements/functional/FUN-400-speakers.md",
+   "line": 57,
+   "attrs": {
+    "title": "Listen to a voice",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-400"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-450",
+   "kind": "requirement",
+   "name": "TR-FUN-450",
+   "path": "requirements/functional/FUN-400-speakers.md",
+   "line": 72,
+   "attrs": {
+    "title": "Add a person",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-400"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-460",
+   "kind": "requirement",
+   "name": "TR-FUN-460",
+   "path": "requirements/functional/FUN-400-speakers.md",
+   "line": 85,
+   "attrs": {
+    "title": "Remove an empty person",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-400"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-470",
+   "kind": "requirement",
+   "name": "TR-FUN-470",
+   "path": "requirements/functional/FUN-400-speakers.md",
+   "line": 98,
+   "attrs": {
+    "title": "Reassign a whole bubble",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-400"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-480",
+   "kind": "requirement",
+   "name": "TR-FUN-480",
+   "path": "requirements/functional/FUN-400-speakers.md",
+   "line": 114,
+   "attrs": {
+    "title": "Reassign part of a bubble",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-400"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-490",
+   "kind": "requirement",
+   "name": "TR-FUN-490",
+   "path": "requirements/functional/FUN-400-speakers.md",
+   "line": 129,
+   "attrs": {
+    "title": "Confirm what changed",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-FUN-400"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-495",
+   "kind": "requirement",
+   "name": "TR-FUN-495",
+   "path": "requirements/functional/FUN-400-speakers.md",
+   "line": 142,
+   "attrs": {
+    "title": "Voice profiles",
+    "status": "approved",
+    "priority": "could",
+    "parent": "TR-FUN-400"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-500",
+   "kind": "requirement",
+   "name": "TR-FUN-500",
+   "path": "requirements/functional/FUN-500-correction.md",
+   "line": 4,
+   "attrs": {
+    "title": "Correct the text",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-510",
+   "kind": "requirement",
+   "name": "TR-FUN-510",
+   "path": "requirements/functional/FUN-500-correction.md",
+   "line": 15,
+   "attrs": {
+    "title": "Open the correction",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-500"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-520",
+   "kind": "requirement",
+   "name": "TR-FUN-520",
+   "path": "requirements/functional/FUN-500-correction.md",
+   "line": 28,
+   "attrs": {
+    "title": "One passage at a time",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-500"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-530",
+   "kind": "requirement",
+   "name": "TR-FUN-530",
+   "path": "requirements/functional/FUN-500-correction.md",
+   "line": 39,
+   "attrs": {
+    "title": "Apply a correction",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-500"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-540",
+   "kind": "requirement",
+   "name": "TR-FUN-540",
+   "path": "requirements/functional/FUN-500-correction.md",
+   "line": 57,
+   "attrs": {
+    "title": "Undo",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-500"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-550",
+   "kind": "requirement",
+   "name": "TR-FUN-550",
+   "path": "requirements/functional/FUN-500-correction.md",
+   "line": 71,
+   "attrs": {
+    "title": "Automatic save",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-500"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-560",
+   "kind": "requirement",
+   "name": "TR-FUN-560",
+   "path": "requirements/functional/FUN-500-correction.md",
+   "line": 87,
+   "attrs": {
+    "title": "Keep the original",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-FUN-500"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-600",
+   "kind": "requirement",
+   "name": "TR-FUN-600",
+   "path": "requirements/functional/FUN-600-playback.md",
+   "line": 4,
+   "attrs": {
+    "title": "Listen to the recording",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-610",
+   "kind": "requirement",
+   "name": "TR-FUN-610",
+   "path": "requirements/functional/FUN-600-playback.md",
+   "line": 15,
+   "attrs": {
+    "title": "Player",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-600"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-620",
+   "kind": "requirement",
+   "name": "TR-FUN-620",
+   "path": "requirements/functional/FUN-600-playback.md",
+   "line": 29,
+   "attrs": {
+    "title": "Move in the recording",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-600"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-630",
+   "kind": "requirement",
+   "name": "TR-FUN-630",
+   "path": "requirements/functional/FUN-600-playback.md",
+   "line": 42,
+   "attrs": {
+    "title": "Playback speed",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-FUN-600"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-640",
+   "kind": "requirement",
+   "name": "TR-FUN-640",
+   "path": "requirements/functional/FUN-600-playback.md",
+   "line": 53,
+   "attrs": {
+    "title": "Play from a word or a bubble",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-FUN-600"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-650",
+   "kind": "requirement",
+   "name": "TR-FUN-650",
+   "path": "requirements/functional/FUN-600-playback.md",
+   "line": 67,
+   "attrs": {
+    "title": "Follow the spoken word",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-600"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-660",
+   "kind": "requirement",
+   "name": "TR-FUN-660",
+   "path": "requirements/functional/FUN-600-playback.md",
+   "line": 81,
+   "attrs": {
+    "title": "Keyboard playback",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-FUN-600"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-700",
+   "kind": "requirement",
+   "name": "TR-FUN-700",
+   "path": "requirements/functional/FUN-700-export.md",
+   "line": 4,
+   "attrs": {
+    "title": "Export the transcript",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-710",
+   "kind": "requirement",
+   "name": "TR-FUN-710",
+   "path": "requirements/functional/FUN-700-export.md",
+   "line": 15,
+   "attrs": {
+    "title": "Export dialog",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-700"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-720",
+   "kind": "requirement",
+   "name": "TR-FUN-720",
+   "path": "requirements/functional/FUN-700-export.md",
+   "line": 31,
+   "attrs": {
+    "title": "Warn before exporting",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-700"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-730",
+   "kind": "requirement",
+   "name": "TR-FUN-730",
+   "path": "requirements/functional/FUN-700-export.md",
+   "line": 47,
+   "attrs": {
+    "title": "Word document",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-700"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-740",
+   "kind": "requirement",
+   "name": "TR-FUN-740",
+   "path": "requirements/functional/FUN-700-export.md",
+   "line": 62,
+   "attrs": {
+    "title": "Plain text",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-700"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-750",
+   "kind": "requirement",
+   "name": "TR-FUN-750",
+   "path": "requirements/functional/FUN-700-export.md",
+   "line": 76,
+   "attrs": {
+    "title": "Subtitles",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-700"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-760",
+   "kind": "requirement",
+   "name": "TR-FUN-760",
+   "path": "requirements/functional/FUN-700-export.md",
+   "line": 90,
+   "attrs": {
+    "title": "JSON data",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-FUN-700"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-770",
+   "kind": "requirement",
+   "name": "TR-FUN-770",
+   "path": "requirements/functional/FUN-700-export.md",
+   "line": 102,
+   "attrs": {
+    "title": "File names",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-700"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-800",
+   "kind": "requirement",
+   "name": "TR-FUN-800",
+   "path": "requirements/functional/FUN-800-jobs.md",
+   "line": 4,
+   "attrs": {
+    "title": "Manage previous recordings",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-810",
+   "kind": "requirement",
+   "name": "TR-FUN-810",
+   "path": "requirements/functional/FUN-800-jobs.md",
+   "line": 14,
+   "attrs": {
+    "title": "Resume",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-800"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-820",
+   "kind": "requirement",
+   "name": "TR-FUN-820",
+   "path": "requirements/functional/FUN-800-jobs.md",
+   "line": 29,
+   "attrs": {
+    "title": "Start another recording",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-800"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-830",
+   "kind": "requirement",
+   "name": "TR-FUN-830",
+   "path": "requirements/functional/FUN-800-jobs.md",
+   "line": 41,
+   "attrs": {
+    "title": "Delete a recording",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-800"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-900",
+   "kind": "requirement",
+   "name": "TR-FUN-900",
+   "path": "requirements/functional/FUN-900-usability.md",
+   "line": 4,
+   "attrs": {
+    "title": "Usable by a child",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-910",
+   "kind": "requirement",
+   "name": "TR-FUN-910",
+   "path": "requirements/functional/FUN-900-usability.md",
+   "line": 16,
+   "attrs": {
+    "title": "Plain, friendly language",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-900"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-920",
+   "kind": "requirement",
+   "name": "TR-FUN-920",
+   "path": "requirements/functional/FUN-900-usability.md",
+   "line": 28,
+   "attrs": {
+    "title": "Nothing can break",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-FUN-900"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-930",
+   "kind": "requirement",
+   "name": "TR-FUN-930",
+   "path": "requirements/functional/FUN-900-usability.md",
+   "line": 39,
+   "attrs": {
+    "title": "Keyboard and accessibility",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-FUN-900"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-940",
+   "kind": "requirement",
+   "name": "TR-FUN-940",
+   "path": "requirements/functional/FUN-900-usability.md",
+   "line": 54,
+   "attrs": {
+    "title": "Large targets and calm motion",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-FUN-900"
+   }
+  },
+  {
+   "id": "requirement:TR-FUN-950",
+   "kind": "requirement",
+   "name": "TR-FUN-950",
+   "path": "requirements/functional/FUN-900-usability.md",
+   "line": 66,
+   "attrs": {
+    "title": "What is inside the application",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-FUN-900"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-100",
+   "kind": "requirement",
+   "name": "TR-TEC-100",
+   "path": "requirements/technical/TEC-100-pipeline.md",
+   "line": 4,
+   "attrs": {
+    "title": "Processing pipeline",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-110",
+   "kind": "requirement",
+   "name": "TR-TEC-110",
+   "path": "requirements/technical/TEC-100-pipeline.md",
+   "line": 16,
+   "attrs": {
+    "title": "Decode",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-100"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-120",
+   "kind": "requirement",
+   "name": "TR-TEC-120",
+   "path": "requirements/technical/TEC-100-pipeline.md",
+   "line": 30,
+   "attrs": {
+    "title": "Speech recognition (ASR)",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-100"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-130",
+   "kind": "requirement",
+   "name": "TR-TEC-130",
+   "path": "requirements/technical/TEC-100-pipeline.md",
+   "line": 48,
+   "attrs": {
+    "title": "Word alignment",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-100"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-140",
+   "kind": "requirement",
+   "name": "TR-TEC-140",
+   "path": "requirements/technical/TEC-100-pipeline.md",
+   "line": 63,
+   "attrs": {
+    "title": "Diarization",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-100"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-150",
+   "kind": "requirement",
+   "name": "TR-TEC-150",
+   "path": "requirements/technical/TEC-100-pipeline.md",
+   "line": 80,
+   "attrs": {
+    "title": "Merge words and speakers",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-100"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-160",
+   "kind": "requirement",
+   "name": "TR-TEC-160",
+   "path": "requirements/technical/TEC-100-pipeline.md",
+   "line": 98,
+   "attrs": {
+    "title": "Multi-channel recordings",
+    "status": "approved",
+    "priority": "could",
+    "parent": "TR-TEC-100"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-170",
+   "kind": "requirement",
+   "name": "TR-TEC-170",
+   "path": "requirements/technical/TEC-100-pipeline.md",
+   "line": 112,
+   "attrs": {
+    "title": "Device selection",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-100"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-180",
+   "kind": "requirement",
+   "name": "TR-TEC-180",
+   "path": "requirements/technical/TEC-100-pipeline.md",
+   "line": 127,
+   "attrs": {
+    "title": "Background jobs",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-100"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-190",
+   "kind": "requirement",
+   "name": "TR-TEC-190",
+   "path": "requirements/technical/TEC-100-pipeline.md",
+   "line": 144,
+   "attrs": {
+    "title": "Overlap source separation (N2)",
+    "status": "approved",
+    "priority": "could",
+    "parent": "TR-TEC-100"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-200",
+   "kind": "requirement",
+   "name": "TR-TEC-200",
+   "path": "requirements/technical/TEC-200-api.md",
+   "line": 4,
+   "attrs": {
+    "title": "API, data model and storage",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-210",
+   "kind": "requirement",
+   "name": "TR-TEC-210",
+   "path": "requirements/technical/TEC-200-api.md",
+   "line": 16,
+   "attrs": {
+    "title": "Transcript data model",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-200"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-220",
+   "kind": "requirement",
+   "name": "TR-TEC-220",
+   "path": "requirements/technical/TEC-200-api.md",
+   "line": 33,
+   "attrs": {
+    "title": "Create a job",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-200"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-230",
+   "kind": "requirement",
+   "name": "TR-TEC-230",
+   "path": "requirements/technical/TEC-200-api.md",
+   "line": 47,
+   "attrs": {
+    "title": "Progress events",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-200"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-240",
+   "kind": "requirement",
+   "name": "TR-TEC-240",
+   "path": "requirements/technical/TEC-200-api.md",
+   "line": 61,
+   "attrs": {
+    "title": "Read and save the transcript",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-200"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-250",
+   "kind": "requirement",
+   "name": "TR-TEC-250",
+   "path": "requirements/technical/TEC-200-api.md",
+   "line": 76,
+   "attrs": {
+    "title": "Serve the audio",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-200"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-260",
+   "kind": "requirement",
+   "name": "TR-TEC-260",
+   "path": "requirements/technical/TEC-200-api.md",
+   "line": 90,
+   "attrs": {
+    "title": "Exports",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-200"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-270",
+   "kind": "requirement",
+   "name": "TR-TEC-270",
+   "path": "requirements/technical/TEC-200-api.md",
+   "line": 104,
+   "attrs": {
+    "title": "List and delete jobs",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-200"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-280",
+   "kind": "requirement",
+   "name": "TR-TEC-280",
+   "path": "requirements/technical/TEC-200-api.md",
+   "line": 117,
+   "attrs": {
+    "title": "Health and client settings",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-200"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-290",
+   "kind": "requirement",
+   "name": "TR-TEC-290",
+   "path": "requirements/technical/TEC-200-api.md",
+   "line": 132,
+   "attrs": {
+    "title": "Job storage",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-200"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-300",
+   "kind": "requirement",
+   "name": "TR-TEC-300",
+   "path": "requirements/technical/TEC-300-config.md",
+   "line": 4,
+   "attrs": {
+    "title": "Single configuration",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-310",
+   "kind": "requirement",
+   "name": "TR-TEC-310",
+   "path": "requirements/technical/TEC-300-config.md",
+   "line": 15,
+   "attrs": {
+    "title": "Settings and precedence",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-300"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-320",
+   "kind": "requirement",
+   "name": "TR-TEC-320",
+   "path": "requirements/technical/TEC-300-config.md",
+   "line": 29,
+   "attrs": {
+    "title": "`.env` and its template",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-300"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-330",
+   "kind": "requirement",
+   "name": "TR-TEC-330",
+   "path": "requirements/technical/TEC-300-config.md",
+   "line": 42,
+   "attrs": {
+    "title": "Secrets",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-300"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-340",
+   "kind": "requirement",
+   "name": "TR-TEC-340",
+   "path": "requirements/technical/TEC-300-config.md",
+   "line": 58,
+   "attrs": {
+    "title": "Test isolation",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-300"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-350",
+   "kind": "requirement",
+   "name": "TR-TEC-350",
+   "path": "requirements/technical/TEC-300-config.md",
+   "line": 70,
+   "attrs": {
+    "title": "Deployment overrides",
+    "status": "deprecated",
+    "priority": "must",
+    "parent": "TR-TEC-300"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-360",
+   "kind": "requirement",
+   "name": "TR-TEC-360",
+   "path": "requirements/technical/TEC-300-config.md",
+   "line": 83,
+   "attrs": {
+    "title": "Deployment overrides",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-300"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-370",
+   "kind": "requirement",
+   "name": "TR-TEC-370",
+   "path": "requirements/technical/TEC-300-config.md",
+   "line": 97,
+   "attrs": {
+    "title": "Model catalogue",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-300"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-380",
+   "kind": "requirement",
+   "name": "TR-TEC-380",
+   "path": "requirements/technical/TEC-300-config.md",
+   "line": 120,
+   "attrs": {
+    "title": "Pinned libraries",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-300"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-400",
+   "kind": "requirement",
+   "name": "TR-TEC-400",
+   "path": "requirements/technical/TEC-400-confidentiality.md",
+   "line": 4,
+   "attrs": {
+    "title": "Everything stays local",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-410",
+   "kind": "requirement",
+   "name": "TR-TEC-410",
+   "path": "requirements/technical/TEC-400-confidentiality.md",
+   "line": 15,
+   "attrs": {
+    "title": "Offline mode",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-400"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-420",
+   "kind": "requirement",
+   "name": "TR-TEC-420",
+   "path": "requirements/technical/TEC-400-confidentiality.md",
+   "line": 28,
+   "attrs": {
+    "title": "No telemetry",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-400"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-430",
+   "kind": "requirement",
+   "name": "TR-TEC-430",
+   "path": "requirements/technical/TEC-400-confidentiality.md",
+   "line": 39,
+   "attrs": {
+    "title": "Local UI assets",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-400"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-440",
+   "kind": "requirement",
+   "name": "TR-TEC-440",
+   "path": "requirements/technical/TEC-400-confidentiality.md",
+   "line": 51,
+   "attrs": {
+    "title": "Local-only listening",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-400"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-450",
+   "kind": "requirement",
+   "name": "TR-TEC-450",
+   "path": "requirements/technical/TEC-400-confidentiality.md",
+   "line": 62,
+   "attrs": {
+    "title": "Data never committed or packaged",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-400"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-460",
+   "kind": "requirement",
+   "name": "TR-TEC-460",
+   "path": "requirements/technical/TEC-400-confidentiality.md",
+   "line": 74,
+   "attrs": {
+    "title": "Upload hardening",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-400"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-470",
+   "kind": "requirement",
+   "name": "TR-TEC-470",
+   "path": "requirements/technical/TEC-400-confidentiality.md",
+   "line": 87,
+   "attrs": {
+    "title": "Logs without content",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-400"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-480",
+   "kind": "requirement",
+   "name": "TR-TEC-480",
+   "path": "requirements/technical/TEC-400-confidentiality.md",
+   "line": 99,
+   "attrs": {
+    "title": "Egress lockdown in Kubernetes",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-TEC-400"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-500",
+   "kind": "requirement",
+   "name": "TR-TEC-500",
+   "path": "requirements/technical/TEC-500-fidelity.md",
+   "line": 4,
+   "attrs": {
+    "title": "Fidelity first",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-510",
+   "kind": "requirement",
+   "name": "TR-TEC-510",
+   "path": "requirements/technical/TEC-500-fidelity.md",
+   "line": 16,
+   "attrs": {
+    "title": "Low-confidence flag",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-500"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-520",
+   "kind": "requirement",
+   "name": "TR-TEC-520",
+   "path": "requirements/technical/TEC-500-fidelity.md",
+   "line": 28,
+   "attrs": {
+    "title": "Corrections traceable",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-500"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-530",
+   "kind": "requirement",
+   "name": "TR-TEC-530",
+   "path": "requirements/technical/TEC-500-fidelity.md",
+   "line": 39,
+   "attrs": {
+    "title": "Hallucination mitigation",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-500"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-540",
+   "kind": "requirement",
+   "name": "TR-TEC-540",
+   "path": "requirements/technical/TEC-500-fidelity.md",
+   "line": 53,
+   "attrs": {
+    "title": "No silent loss",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-500"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-550",
+   "kind": "requirement",
+   "name": "TR-TEC-550",
+   "path": "requirements/technical/TEC-500-fidelity.md",
+   "line": 64,
+   "attrs": {
+    "title": "Consistent timestamps",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-500"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-560",
+   "kind": "requirement",
+   "name": "TR-TEC-560",
+   "path": "requirements/technical/TEC-500-fidelity.md",
+   "line": 75,
+   "attrs": {
+    "title": "Reproducibility metadata",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-TEC-500"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-600",
+   "kind": "requirement",
+   "name": "TR-TEC-600",
+   "path": "requirements/technical/TEC-600-deployment.md",
+   "line": 4,
+   "attrs": {
+    "title": "Run anywhere locally",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-610",
+   "kind": "requirement",
+   "name": "TR-TEC-610",
+   "path": "requirements/technical/TEC-600-deployment.md",
+   "line": 14,
+   "attrs": {
+    "title": "Direct run",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-600"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-620",
+   "kind": "requirement",
+   "name": "TR-TEC-620",
+   "path": "requirements/technical/TEC-600-deployment.md",
+   "line": 24,
+   "attrs": {
+    "title": "Container image",
+    "status": "deprecated",
+    "priority": "must",
+    "parent": "TR-TEC-600"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-630",
+   "kind": "requirement",
+   "name": "TR-TEC-630",
+   "path": "requirements/technical/TEC-600-deployment.md",
+   "line": 41,
+   "attrs": {
+    "title": "Kubernetes",
+    "status": "deprecated",
+    "priority": "must",
+    "parent": "TR-TEC-600"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-640",
+   "kind": "requirement",
+   "name": "TR-TEC-640",
+   "path": "requirements/technical/TEC-600-deployment.md",
+   "line": 58,
+   "attrs": {
+    "title": "Processing speed on CPU",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-TEC-600"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-650",
+   "kind": "requirement",
+   "name": "TR-TEC-650",
+   "path": "requirements/technical/TEC-600-deployment.md",
+   "line": 70,
+   "attrs": {
+    "title": "Python and OS targets",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-600"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-660",
+   "kind": "requirement",
+   "name": "TR-TEC-660",
+   "path": "requirements/technical/TEC-600-deployment.md",
+   "line": 83,
+   "attrs": {
+    "title": "Development environment",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-TEC-600"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-670",
+   "kind": "requirement",
+   "name": "TR-TEC-670",
+   "path": "requirements/technical/TEC-600-deployment.md",
+   "line": 94,
+   "attrs": {
+    "title": "Container image with embedded models",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-600"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-680",
+   "kind": "requirement",
+   "name": "TR-TEC-680",
+   "path": "requirements/technical/TEC-600-deployment.md",
+   "line": 116,
+   "attrs": {
+    "title": "Kubernetes",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-600"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-690",
+   "kind": "requirement",
+   "name": "TR-TEC-690",
+   "path": "requirements/technical/TEC-600-deployment.md",
+   "line": 132,
+   "attrs": {
+    "title": "Software bill of materials",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-600"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-700",
+   "kind": "requirement",
+   "name": "TR-TEC-700",
+   "path": "requirements/technical/TEC-700-quality.md",
+   "line": 4,
+   "attrs": {
+    "title": "Proven quality",
+    "status": "approved",
+    "priority": "must",
+    "parent": ""
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-710",
+   "kind": "requirement",
+   "name": "TR-TEC-710",
+   "path": "requirements/technical/TEC-700-quality.md",
+   "line": 15,
+   "attrs": {
+    "title": "Coverage floors",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-700"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-720",
+   "kind": "requirement",
+   "name": "TR-TEC-720",
+   "path": "requirements/technical/TEC-700-quality.md",
+   "line": 28,
+   "attrs": {
+    "title": "Testable architecture",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-700"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-730",
+   "kind": "requirement",
+   "name": "TR-TEC-730",
+   "path": "requirements/technical/TEC-700-quality.md",
+   "line": 40,
+   "attrs": {
+    "title": "Test levels",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-700"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-740",
+   "kind": "requirement",
+   "name": "TR-TEC-740",
+   "path": "requirements/technical/TEC-700-quality.md",
+   "line": 53,
+   "attrs": {
+    "title": "Requirement traceability",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-700"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-750",
+   "kind": "requirement",
+   "name": "TR-TEC-750",
+   "path": "requirements/technical/TEC-700-quality.md",
+   "line": 65,
+   "attrs": {
+    "title": "Coherent contracts",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-700"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-760",
+   "kind": "requirement",
+   "name": "TR-TEC-760",
+   "path": "requirements/technical/TEC-700-quality.md",
+   "line": 78,
+   "attrs": {
+    "title": "Layered architecture",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-700"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-770",
+   "kind": "requirement",
+   "name": "TR-TEC-770",
+   "path": "requirements/technical/TEC-700-quality.md",
+   "line": 89,
+   "attrs": {
+    "title": "Static analysis",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-700"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-780",
+   "kind": "requirement",
+   "name": "TR-TEC-780",
+   "path": "requirements/technical/TEC-700-quality.md",
+   "line": 99,
+   "attrs": {
+    "title": "Mutation testing",
+    "status": "approved",
+    "priority": "should",
+    "parent": "TR-TEC-700"
+   }
+  },
+  {
+   "id": "requirement:TR-TEC-790",
+   "kind": "requirement",
+   "name": "TR-TEC-790",
+   "path": "requirements/technical/TEC-700-quality.md",
+   "line": 110,
+   "attrs": {
+    "title": "Workflow graph",
+    "status": "approved",
+    "priority": "must",
+    "parent": "TR-TEC-700"
+   }
+  },
+  {
+   "id": "test:tests/server/functional/test_direct_run.py::test_direct_run_serves_the_ui_on_the_default_address",
+   "kind": "test",
+   "name": "tests/server/functional/test_direct_run.py::test_direct_run_serves_the_ui_on_the_default_address",
+   "path": "tests/server/functional/test_direct_run.py",
+   "line": 26,
+   "attrs": {
+    "levels": [
+     "functional"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/integration/test_app.py::test_health",
+   "kind": "test",
+   "name": "tests/server/integration/test_app.py::test_health",
+   "path": "tests/server/integration/test_app.py",
+   "line": 19,
+   "attrs": {
+    "levels": [
+     "integration"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/integration/test_app.py::test_startup_creates_storage_dirs",
+   "kind": "test",
+   "name": "tests/server/integration/test_app.py::test_startup_creates_storage_dirs",
+   "path": "tests/server/integration/test_app.py",
+   "line": 34,
+   "attrs": {
+    "levels": [
+     "integration"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/integration/test_app.py::test_ui_served_at_root",
+   "kind": "test",
+   "name": "tests/server/integration/test_app.py::test_ui_served_at_root",
+   "path": "tests/server/integration/test_app.py",
+   "line": 26,
+   "attrs": {
+    "levels": [
+     "integration"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/integration/test_app.py::test_unknown_api_route_is_not_answered_by_the_ui",
+   "kind": "test",
+   "name": "tests/server/integration/test_app.py::test_unknown_api_route_is_not_answered_by_the_ui",
+   "path": "tests/server/integration/test_app.py",
+   "line": 42,
+   "attrs": {
+    "levels": [
+     "integration"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/unit/test_config.py::test_containers_read_secrets_from_srv_secrets",
+   "kind": "test",
+   "name": "tests/server/unit/test_config.py::test_containers_read_secrets_from_srv_secrets",
+   "path": "tests/server/unit/test_config.py",
+   "line": 170,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/unit/test_config.py::test_defaults",
+   "kind": "test",
+   "name": "tests/server/unit/test_config.py::test_defaults",
+   "path": "tests/server/unit/test_config.py",
+   "line": 43,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/unit/test_config.py::test_empty_value_means_default",
+   "kind": "test",
+   "name": "tests/server/unit/test_config.py::test_empty_value_means_default",
+   "path": "tests/server/unit/test_config.py",
+   "line": 94,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/unit/test_config.py::test_env_example_lists_exactly_the_non_secret_settings",
+   "kind": "test",
+   "name": "tests/server/unit/test_config.py::test_env_example_lists_exactly_the_non_secret_settings",
+   "path": "tests/server/unit/test_config.py",
+   "line": 55,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/unit/test_config.py::test_env_file_overrides_defaults",
+   "kind": "test",
+   "name": "tests/server/unit/test_config.py::test_env_file_overrides_defaults",
+   "path": "tests/server/unit/test_config.py",
+   "line": 81,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/unit/test_config.py::test_environment_overrides_env_file",
+   "kind": "test",
+   "name": "tests/server/unit/test_config.py::test_environment_overrides_env_file",
+   "path": "tests/server/unit/test_config.py",
+   "line": 87,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/unit/test_config.py::test_hf_token_is_a_secret",
+   "kind": "test",
+   "name": "tests/server/unit/test_config.py::test_hf_token_is_a_secret",
+   "path": "tests/server/unit/test_config.py",
+   "line": 62,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/unit/test_config.py::test_invalid_values_are_rejected",
+   "kind": "test",
+   "name": "tests/server/unit/test_config.py::test_invalid_values_are_rejected",
+   "path": "tests/server/unit/test_config.py",
+   "line": 106,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/unit/test_config.py::test_only_config_reads_the_environment",
+   "kind": "test",
+   "name": "tests/server/unit/test_config.py::test_only_config_reads_the_environment",
+   "path": "tests/server/unit/test_config.py",
+   "line": 123,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/unit/test_config.py::test_secret_in_env_file_is_rejected",
+   "kind": "test",
+   "name": "tests/server/unit/test_config.py::test_secret_in_env_file_is_rejected",
+   "path": "tests/server/unit/test_config.py",
+   "line": 74,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/unit/test_config.py::test_secret_read_from_secrets_dir",
+   "kind": "test",
+   "name": "tests/server/unit/test_config.py::test_secret_read_from_secrets_dir",
+   "path": "tests/server/unit/test_config.py",
+   "line": 67,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/unit/test_config.py::test_secrets_are_kept_out_of_git_docker_and_claude_code",
+   "kind": "test",
+   "name": "tests/server/unit/test_config.py::test_secrets_are_kept_out_of_git_docker_and_claude_code",
+   "path": "tests/server/unit/test_config.py",
+   "line": 154,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/unit/test_config.py::test_test_settings_ignore_local_env_secrets_and_variables",
+   "kind": "test",
+   "name": "tests/server/unit/test_config.py::test_test_settings_ignore_local_env_secrets_and_variables",
+   "path": "tests/server/unit/test_config.py",
+   "line": 135,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/server/unit/test_config.py::test_token_is_not_leaked_in_repr",
+   "kind": "test",
+   "name": "tests/server/unit/test_config.py::test_token_is_not_leaked_in_repr",
+   "path": "tests/server/unit/test_config.py",
+   "line": 100,
+   "attrs": {
+    "levels": [
+     "unit"
+    ]
+   }
+  },
+  {
+   "id": "test:tests/ui/test_home.py::test_home_screen",
+   "kind": "test",
+   "name": "tests/ui/test_home.py::test_home_screen",
+   "path": "tests/ui/test_home.py",
+   "line": 18,
+   "attrs": {
+    "levels": [
+     "functional"
+    ]
+   }
+  }
+ ],
+ "edges": [
+  {
+   "source": "class:app.server.config.Settings",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-300",
+   "attrs": {}
+  },
+  {
+   "source": "class:app.server.config.Settings",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-310",
+   "attrs": {}
+  },
+  {
+   "source": "class:app.server.config.Settings",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-330",
+   "attrs": {}
+  },
+  {
+   "source": "class:app.server.config._RejectSecrets",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-300",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "class:app.server.config._RejectSecrets",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-310",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "class:app.server.config._RejectSecrets",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-320",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "class:app.server.config._RejectSecrets",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-330",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "file:app/ui/index.html",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-280",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.__main__.main",
+   "kind": "calls",
+   "target": "external:uvicorn.run",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.__main__.main",
+   "kind": "calls",
+   "target": "function:app.server.config.get_settings",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.__main__.main",
+   "kind": "calls",
+   "target": "function:app.server.main.create_app",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.__main__.main",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-610",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config.Settings.settings_customise_sources",
+   "kind": "calls",
+   "target": "class:app.server.config._RejectSecrets",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config.Settings.settings_customise_sources",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-310",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config.Settings.settings_customise_sources",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-330",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.__call__",
+   "kind": "calls",
+   "target": "external:ValueError",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.__call__",
+   "kind": "calls",
+   "target": "external:sorted",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.__call__",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-300",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.__call__",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-310",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.__call__",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-320",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.__call__",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-330",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.__init__",
+   "kind": "calls",
+   "target": "external:app.server.config.Settings.model_fields.items",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.__init__",
+   "kind": "calls",
+   "target": "external:str",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.__init__",
+   "kind": "calls",
+   "target": "external:super",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.__init__",
+   "kind": "calls",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.__init__",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-300",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.__init__",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-310",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.__init__",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-320",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.__init__",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-330",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.get_field_value",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-300",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.get_field_value",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-310",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.get_field_value",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-320",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._RejectSecrets.get_field_value",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-330",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._field_env_name",
+   "kind": "calls",
+   "target": "external:isinstance",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config._field_env_name",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-300",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._field_env_name",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-310",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._field_env_name",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-320",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config._field_env_name",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-330",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:app.server.config.env_var_names",
+   "kind": "calls",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config.env_var_names",
+   "kind": "calls",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config.env_var_names",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-320",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config.get_settings",
+   "kind": "calls",
+   "target": "class:app.server.config.Settings",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config.get_settings",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-300",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config.secret_names",
+   "kind": "calls",
+   "target": "external:app.server.config.Settings.model_fields.items",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config.secret_names",
+   "kind": "calls",
+   "target": "external:str",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config.secret_names",
+   "kind": "calls",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config.secret_names",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-320",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.config.secret_names",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-330",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.main.create_app",
+   "kind": "calls",
+   "target": "external:fastapi.FastAPI",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.main.create_app",
+   "kind": "calls",
+   "target": "external:fastapi.staticfiles.StaticFiles",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.main.create_app",
+   "kind": "calls",
+   "target": "function:app.server.config.get_settings",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.main.create_app",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-280",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.main.create_app",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-290",
+   "attrs": {}
+  },
+  {
+   "source": "function:app.server.main.create_app",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-720",
+   "attrs": {}
+  },
+  {
+   "source": "function:conftest._clean_env",
+   "kind": "calls",
+   "target": "external:pytest.fixture",
+   "attrs": {}
+  },
+  {
+   "source": "function:conftest._clean_env",
+   "kind": "calls",
+   "target": "external:tests.helpers.isolate_environment",
+   "attrs": {}
+  },
+  {
+   "source": "function:conftest._clean_env",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-340",
+   "attrs": {
+    "inherited": true
+   }
+  },
+  {
+   "source": "function:conftest.app",
+   "kind": "calls",
+   "target": "function:app.server.main.create_app",
+   "attrs": {}
+  },
+  {
+   "source": "function:conftest.app",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-340",
+   "attrs": {}
+  },
+  {
+   "source": "function:conftest.client",
+   "kind": "calls",
+   "target": "external:httpx.ASGITransport",
+   "attrs": {}
+  },
+  {
+   "source": "function:conftest.client",
+   "kind": "calls",
+   "target": "external:httpx.AsyncClient",
+   "attrs": {}
+  },
+  {
+   "source": "function:conftest.client",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-340",
+   "attrs": {}
+  },
+  {
+   "source": "function:conftest.settings",
+   "kind": "calls",
+   "target": "external:tests.helpers.make_settings",
+   "attrs": {}
+  },
+  {
+   "source": "function:conftest.settings",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-340",
+   "attrs": {}
+  },
+  {
+   "source": "function:helpers.isolate_environment",
+   "kind": "calls",
+   "target": "external:list",
+   "attrs": {}
+  },
+  {
+   "source": "function:helpers.isolate_environment",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-340",
+   "attrs": {}
+  },
+  {
+   "source": "function:helpers.make_settings",
+   "kind": "calls",
+   "target": "class:app.server.config.Settings",
+   "attrs": {}
+  },
+  {
+   "source": "function:helpers.make_settings",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-340",
+   "attrs": {}
+  },
+  {
+   "source": "http_route:GET /api/health",
+   "kind": "handles",
+   "target": "function:app.server.main.create_app.<locals>.health",
+   "attrs": {}
+  },
+  {
+   "source": "module:app",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-760",
+   "attrs": {}
+  },
+  {
+   "source": "module:app.server",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-760",
+   "attrs": {}
+  },
+  {
+   "source": "module:app.server.__main__",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-610",
+   "attrs": {}
+  },
+  {
+   "source": "module:app.server.config",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-300",
+   "attrs": {}
+  },
+  {
+   "source": "module:app.server.config",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-310",
+   "attrs": {}
+  },
+  {
+   "source": "module:app.server.config",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-320",
+   "attrs": {}
+  },
+  {
+   "source": "module:app.server.config",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-330",
+   "attrs": {}
+  },
+  {
+   "source": "module:app.server.main",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-280",
+   "attrs": {}
+  },
+  {
+   "source": "module:app.server.main",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-290",
+   "attrs": {}
+  },
+  {
+   "source": "module:app.server.main",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-720",
+   "attrs": {}
+  },
+  {
+   "source": "module:conftest",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-340",
+   "attrs": {}
+  },
+  {
+   "source": "module:helpers",
+   "kind": "implements",
+   "target": "requirement:TR-TEC-340",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/functional/test_direct_run.py::test_direct_run_serves_the_ui_on_the_default_address",
+   "kind": "covers",
+   "target": "function:app.server.__main__.main",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/functional/test_direct_run.py::test_direct_run_serves_the_ui_on_the_default_address",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/functional/test_direct_run.py::test_direct_run_serves_the_ui_on_the_default_address",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/functional/test_direct_run.py::test_direct_run_serves_the_ui_on_the_default_address",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/functional/test_direct_run.py::test_direct_run_serves_the_ui_on_the_default_address",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/functional/test_direct_run.py::test_direct_run_serves_the_ui_on_the_default_address",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/functional/test_direct_run.py::test_direct_run_serves_the_ui_on_the_default_address",
+   "kind": "covers",
+   "target": "function:app.server.main.create_app",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/functional/test_direct_run.py::test_direct_run_serves_the_ui_on_the_default_address",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-610",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-610.1"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_health",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_health",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_health",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_health",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_health",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_health",
+   "kind": "covers",
+   "target": "function:app.server.main.create_app",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_health",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-280",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-280.1"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_startup_creates_storage_dirs",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_startup_creates_storage_dirs",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_startup_creates_storage_dirs",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_startup_creates_storage_dirs",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_startup_creates_storage_dirs",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_startup_creates_storage_dirs",
+   "kind": "covers",
+   "target": "function:app.server.main.create_app",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_startup_creates_storage_dirs",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-290",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-290.4"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_ui_served_at_root",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_ui_served_at_root",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_ui_served_at_root",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_ui_served_at_root",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_ui_served_at_root",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_ui_served_at_root",
+   "kind": "covers",
+   "target": "function:app.server.main.create_app",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_ui_served_at_root",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-280",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-280.3"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_unknown_api_route_is_not_answered_by_the_ui",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_unknown_api_route_is_not_answered_by_the_ui",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_unknown_api_route_is_not_answered_by_the_ui",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_unknown_api_route_is_not_answered_by_the_ui",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_unknown_api_route_is_not_answered_by_the_ui",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_unknown_api_route_is_not_answered_by_the_ui",
+   "kind": "covers",
+   "target": "function:app.server.main.create_app",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/integration/test_app.py::test_unknown_api_route_is_not_answered_by_the_ui",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-280",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-280.3"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_containers_read_secrets_from_srv_secrets",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-330",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-330.4"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_defaults",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_defaults",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_defaults",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_defaults",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_defaults",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_defaults",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-310",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-310.1"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_empty_value_means_default",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_empty_value_means_default",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_empty_value_means_default",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_empty_value_means_default",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_empty_value_means_default",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_empty_value_means_default",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-310",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-310.3"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_env_example_lists_exactly_the_non_secret_settings",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_env_example_lists_exactly_the_non_secret_settings",
+   "kind": "covers",
+   "target": "function:app.server.config.env_var_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_env_example_lists_exactly_the_non_secret_settings",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_env_example_lists_exactly_the_non_secret_settings",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-320",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-320.1",
+     "TR-TEC-320.2"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_env_file_overrides_defaults",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_env_file_overrides_defaults",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_env_file_overrides_defaults",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_env_file_overrides_defaults",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_env_file_overrides_defaults",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_env_file_overrides_defaults",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-310",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-310.1"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_environment_overrides_env_file",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_environment_overrides_env_file",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_environment_overrides_env_file",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_environment_overrides_env_file",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_environment_overrides_env_file",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_environment_overrides_env_file",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-310",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-310.1"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_hf_token_is_a_secret",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_hf_token_is_a_secret",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_hf_token_is_a_secret",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-320",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-320.2"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_invalid_values_are_rejected",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_invalid_values_are_rejected",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_invalid_values_are_rejected",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_invalid_values_are_rejected",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_invalid_values_are_rejected",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_invalid_values_are_rejected",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-310",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-310.2"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_only_config_reads_the_environment",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-300",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-300.1"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_secret_in_env_file_is_rejected",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_secret_in_env_file_is_rejected",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_secret_in_env_file_is_rejected",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_secret_in_env_file_is_rejected",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_secret_in_env_file_is_rejected",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_secret_in_env_file_is_rejected",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-330",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-330.1"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_secret_read_from_secrets_dir",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_secret_read_from_secrets_dir",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_secret_read_from_secrets_dir",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_secret_read_from_secrets_dir",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_secret_read_from_secrets_dir",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_secret_read_from_secrets_dir",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-310",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-310.1"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_secrets_are_kept_out_of_git_docker_and_claude_code",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-330",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-330.3"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_test_settings_ignore_local_env_secrets_and_variables",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_test_settings_ignore_local_env_secrets_and_variables",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_test_settings_ignore_local_env_secrets_and_variables",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_test_settings_ignore_local_env_secrets_and_variables",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_test_settings_ignore_local_env_secrets_and_variables",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_test_settings_ignore_local_env_secrets_and_variables",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-340",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-340.1"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_token_is_not_leaked_in_repr",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_token_is_not_leaked_in_repr",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_token_is_not_leaked_in_repr",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_token_is_not_leaked_in_repr",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_token_is_not_leaked_in_repr",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/server/unit/test_config.py::test_token_is_not_leaked_in_repr",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-330",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-330.2"
+    ]
+   }
+  },
+  {
+   "source": "test:tests/ui/test_home.py::test_home_screen",
+   "kind": "covers",
+   "target": "function:app.server.config.Settings.settings_customise_sources",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/ui/test_home.py::test_home_screen",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__call__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/ui/test_home.py::test_home_screen",
+   "kind": "covers",
+   "target": "function:app.server.config._RejectSecrets.__init__",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/ui/test_home.py::test_home_screen",
+   "kind": "covers",
+   "target": "function:app.server.config._field_env_name",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/ui/test_home.py::test_home_screen",
+   "kind": "covers",
+   "target": "function:app.server.config.secret_names",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/ui/test_home.py::test_home_screen",
+   "kind": "covers",
+   "target": "function:app.server.main.create_app",
+   "attrs": {}
+  },
+  {
+   "source": "test:tests/ui/test_home.py::test_home_screen",
+   "kind": "verifies",
+   "target": "requirement:TR-TEC-280",
+   "attrs": {
+    "criteria": [
+     "TR-TEC-280.3"
+    ]
+   }
+  }
+ ]
+}

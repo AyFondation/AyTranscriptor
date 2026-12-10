@@ -1,0 +1,21 @@
+# version: 2
+# path: tools/ay-integrity/tests/fixtures/basic/pyproject.toml
+# project: AyFondation/ay-integrity
+# requirements: AYI-TEC-310
+# Description: minimal adopting project used by the tests (clean base; defects are injected
+#   by tests into a temporary copy).
+
+[project]
+name = "basic-fixture"
+version = "0.0.0"
+
+[tool.ayintegrity]
+prefix = "XX"
+
+[tool.ayintegrity.trace]
+code_paths = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--strict-markers"

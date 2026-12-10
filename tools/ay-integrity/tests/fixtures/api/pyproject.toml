@@ -1,0 +1,32 @@
+# version: 2
+# path: tools/ay-integrity/tests/fixtures/api/pyproject.toml
+# project: AyFondation/ay-integrity
+# requirements: AYI-TEC-310
+# Description: adopting project with a FastAPI server, pydantic models and declared layers —
+#   contracts generation, models and routes extraction, layer checks; a JavaScript UI with
+#   its API client (client checks, handlers, calls and requests in the graph).
+
+[project]
+name = "api-fixture"
+version = "0.0.0"
+
+[tool.ayintegrity]
+prefix = "XX"
+
+[tool.ayintegrity.trace]
+code_paths = ["shop", "ui"]
+exclude = ["ui/contracts.js"]
+
+[tool.ayintegrity.contracts]
+openapi_app = "shop.main:create_app"
+openapi_file = "contracts/openapi.json"
+js_contracts = "ui/contracts.js"
+api_client = "ui/api.js"
+allow_unused_operations = ["GET /api/health"]
+
+[tool.ayintegrity.components.server]
+extractors = ["python", "pydantic", "fastapi"]
+paths = ["shop"]
+
+[tool.ayintegrity.layers]
+"shop" = ["main", "api", "services", "models"]

@@ -1,0 +1,34 @@
+{
+  "files": {
+    ".claude/rules/requirements.md": {
+      "sha256": "be0e141db1abfbd7bd6949e26bdf898782badbf1329bf34c7565a7170996f183",
+      "source": "claude/rules/requirements.md",
+      "version": 2
+    },
+    ".claude/rules/traceability.md": {
+      "sha256": "b2345223ca59676f3c4e859e9a3fa6444ccc22d3b7da2983fde39f83c2aa945b",
+      "source": "claude/rules/traceability.md",
+      "version": 4
+    },
+    ".claude/skills/requirements/SKILL.md": {
+      "sha256": "8aa16690aabf8f53de8bb292caccdee135520030536185921d0fb1a02de70392",
+      "source": "claude/skills/requirements/SKILL.md",
+      "version": 1
+    },
+    ".claude/skills/requirements/template.md": {
+      "sha256": "d39cd1f1d29b3fff482792115a9dbbf042c74f585d7fa9b20e0c3dc3b7b97ca2",
+      "source": "claude/skills/requirements/template.md",
+      "version": 1
+    },
+    ".claude/skills/traceable-dev/SKILL.md": {
+      "sha256": "1aa4f8d1369b0250ba37463c274a557bb32a2a637ca877c497979d6484337626",
+      "source": "claude/skills/traceable-dev/SKILL.md",
+      "version": 2
+    },
+    "CLAUDE.md": {
+      "sha256": "7c6238bff392872fcd6e96b2403e6a62009a681b0518bd7ca90c5c4393a95869",
+      "source": "claude/claude-md-section.md"
+    }
+  },
+  "tool_version": "0.1.0"
+}

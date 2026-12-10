@@ -1,0 +1,27 @@
+# version: 1
+# path: tools/ay-integrity/tests/fixtures/web/pyproject.toml
+# project: AyFondation/ay-integrity
+# requirements: AYI-TEC-310
+# Description: adopting project with a browser UI served over HTTP — browser tests through a
+#   `page` fixture (JavaScript coverage, runtime contract validation against the committed
+#   OpenAPI document).
+
+[project]
+name = "web-fixture"
+version = "0.0.0"
+
+[tool.ayintegrity]
+prefix = "XX"
+
+[tool.ayintegrity.trace]
+code_paths = ["web"]
+
+[tool.ayintegrity.contracts]
+openapi_file = "contracts/openapi.json"
+
+[tool.ayintegrity.components.ui]
+paths = ["web"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"

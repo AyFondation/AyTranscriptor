@@ -1,0 +1,80 @@
+# version: 6
+# path: .gitignore
+# project: AyFondation/AyTranscriptor
+# requirements: TR-TEC-450, TR-TEC-570
+# Description: keeps secrets, recordings, transcripts and local artefacts out of git
+#   (confidentiality is a primary goal — see CLAUDE.md).
+#   v4: data and model directories anchored at the root (`models/` hid the source package
+#   app/server/models/); git has no end-of-line comments.
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# --- User data: recordings, jobs, transcripts, exports ---
+/data/
+# reference recordings of the real-model tests (TR-TEC-570)
+/test-recordings/
+/jobs/
+/uploads/
+/exports/
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.opus
+*.wma
+*.webm
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.srt
+*.vtt
+*.docx
+
+# --- Models / caches ---
+.cache/
+/models/
+*.pt
+*.bin
+*.onnx
+*.safetensors
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.venv-*/
+
+# --- Tooling ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+# ay-integrity test run and report (generated per run)
+.ayintegrity/
+# badge data of `ayintegrity report --badges` (published by the CI on the `badges` branch)
+.badges/
+
+# --- Claude Code (personal) ---
+.claude/settings.local.json
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.idea/
+*.swp

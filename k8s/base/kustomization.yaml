@@ -1,0 +1,24 @@
+# version: 4
+# path: k8s/base/kustomization.yaml
+# project: AyFondation/AyTranscriptor
+# requirements: TR-TEC-680
+# Description: base deployment — 1 replica, data volume (models are in the image), ClusterIP
+#   service.
+#   Configuration comes from the image defaults (docker/Dockerfile) and the Secret
+#   `transcripteur-secrets`, created from the repo-root secrets/ dir by `make k8s-up`
+#   and mounted as files in /srv/secrets.
+#   Use an overlay, not the base: kubectl apply -k k8s/overlays/local
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: transcripteur
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: aytranscriptor
+
+resources:
+  - namespace.yaml
+  - pvc-data.yaml
+  - deployment.yaml
+  - service.yaml

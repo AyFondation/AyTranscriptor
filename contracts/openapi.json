@@ -1,0 +1,1303 @@
+{
+  "components": {
+    "schemas": {
+      "About": {
+        "description": "The application and every component it runs, libraries sorted by name.\n\nRequirements: TR-TEC-690, TR-TEC-800, TR-FUN-950",
+        "properties": {
+          "application": {
+            "$ref": "#/components/schemas/Component"
+          },
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/Component"
+            },
+            "title": "Components",
+            "type": "array"
+          }
+        },
+        "required": [
+          "application",
+          "components"
+        ],
+        "title": "About",
+        "type": "object"
+      },
+      "Body_createJob": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "description": "The recording, audio or video",
+            "title": "File",
+            "type": "string"
+          },
+          "num_speakers": {
+            "default": "?",
+            "enum": [
+              "?",
+              "2",
+              "3",
+              "4",
+              "5+"
+            ],
+            "title": "Num Speakers",
+            "type": "string"
+          },
+          "ui_language": {
+            "default": "fr",
+            "enum": [
+              "fr",
+              "en"
+            ],
+            "title": "Ui Language",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_createJob",
+        "type": "object"
+      },
+      "ClientSettings": {
+        "description": "What the UI needs to know of the settings; never a secret.\n\nRequirements: TR-TEC-280",
+        "properties": {
+          "low_confidence": {
+            "title": "Low Confidence",
+            "type": "number"
+          },
+          "max_upload_bytes": {
+            "title": "Max Upload Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "low_confidence",
+          "max_upload_bytes"
+        ],
+        "title": "ClientSettings",
+        "type": "object"
+      },
+      "Component": {
+        "description": "One thing the application runs or ships. For a model, `name` is its Hugging Face id\nand `version` its pinned revision; `example`: the engine and voices of the example's sound.\n\nRequirements: TR-TEC-690, TR-FUN-950, TR-FUN-190",
+        "properties": {
+          "kind": {
+            "enum": [
+              "application",
+              "library",
+              "system",
+              "model",
+              "example"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "licence": {
+            "title": "Licence",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "name",
+          "version",
+          "licence"
+        ],
+        "title": "Component",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Job": {
+        "description": "A job: what was sent, where it stands, and the choices of its first start, kept for a\nsecond try after a stop of the server.\n\nRequirements: TR-TEC-180, TR-TEC-220, TR-TEC-270, TR-FUN-280, TR-FUN-960",
+        "properties": {
+          "created": {
+            "title": "Created",
+            "type": "string"
+          },
+          "device": {
+            "default": "",
+            "title": "Device",
+            "type": "string"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "enum": [
+                  "undecodable",
+                  "model_unavailable",
+                  "out_of_memory",
+                  "interrupted",
+                  "internal"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "failed_step": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failed Step"
+          },
+          "file": {
+            "title": "File",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "enum": [
+                  "auto",
+                  "fr",
+                  "en"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "num_speakers": {
+            "default": "?",
+            "enum": [
+              "?",
+              "2",
+              "3",
+              "4",
+              "5+"
+            ],
+            "title": "Num Speakers",
+            "type": "string"
+          },
+          "percent": {
+            "default": 0,
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Percent",
+            "type": "integer"
+          },
+          "restarted": {
+            "default": false,
+            "title": "Restarted",
+            "type": "boolean"
+          },
+          "speech_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Speech Model"
+          },
+          "status": {
+            "default": "queued",
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "step": {
+            "default": 0,
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Step",
+            "type": "integer"
+          },
+          "ui_language": {
+            "default": "fr",
+            "enum": [
+              "fr",
+              "en"
+            ],
+            "title": "Ui Language",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "file",
+          "created"
+        ],
+        "title": "Job",
+        "type": "object"
+      },
+      "LanguageSetting": {
+        "description": "The language of the next recordings: found automatically, or forced.\n\nRequirements: TR-TEC-390, TR-FUN-180",
+        "properties": {
+          "language": {
+            "enum": [
+              "auto",
+              "fr",
+              "en"
+            ],
+            "title": "Language",
+            "type": "string"
+          }
+        },
+        "required": [
+          "language"
+        ],
+        "title": "LanguageSetting",
+        "type": "object"
+      },
+      "Meta": {
+        "description": "How the transcript was made: versions, models, settings, device, times.\n\nRequirements: TR-TEC-560",
+        "properties": {
+          "app_version": {
+            "default": "",
+            "title": "App Version",
+            "type": "string"
+          },
+          "compute_type": {
+            "default": "",
+            "title": "Compute Type",
+            "type": "string"
+          },
+          "device": {
+            "default": "",
+            "title": "Device",
+            "type": "string"
+          },
+          "finished": {
+            "default": "",
+            "title": "Finished",
+            "type": "string"
+          },
+          "language": {
+            "default": "",
+            "title": "Language",
+            "type": "string"
+          },
+          "language_source": {
+            "default": "",
+            "title": "Language Source",
+            "type": "string"
+          },
+          "models": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Models",
+            "type": "object"
+          },
+          "settings": {
+            "additionalProperties": true,
+            "title": "Settings",
+            "type": "object"
+          },
+          "started": {
+            "default": "",
+            "title": "Started",
+            "type": "string"
+          }
+        },
+        "title": "Meta",
+        "type": "object"
+      },
+      "ModelChoice": {
+        "description": "The speech model chosen by the user.\n\nRequirements: TR-FUN-270",
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "title": "ModelChoice",
+        "type": "object"
+      },
+      "ModelInfo": {
+        "description": "A catalogue entry as the UI sees it: texts in French and in English, availability,\ncurrent choice.\n\nRequirements: TR-TEC-370, TR-FUN-270",
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "current": {
+            "title": "Current",
+            "type": "boolean"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "description_en": {
+            "title": "Description En",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "label_en": {
+            "title": "Label En",
+            "type": "string"
+          },
+          "licence": {
+            "title": "Licence",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "speech",
+              "alignment",
+              "diarization"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "role",
+          "label",
+          "description",
+          "label_en",
+          "description_en",
+          "licence",
+          "available",
+          "current"
+        ],
+        "title": "ModelInfo",
+        "type": "object"
+      },
+      "ModelList": {
+        "description": "Every catalogue entry, in catalogue order.\n\nRequirements: TR-TEC-370, TR-FUN-270",
+        "properties": {
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelInfo"
+            },
+            "title": "Models",
+            "type": "array"
+          }
+        },
+        "required": [
+          "models"
+        ],
+        "title": "ModelList",
+        "type": "object"
+      },
+      "Saved": {
+        "description": "Answer to a save: the new revision.\n\nRequirements: TR-TEC-240",
+        "properties": {
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "revision"
+        ],
+        "title": "Saved",
+        "type": "object"
+      },
+      "Speaker": {
+        "description": "A person of the recording: id `S0, S1…`, name shown, colour of the palette.\n\nRequirements: TR-TEC-210, TR-FUN-320",
+        "properties": {
+          "color": {
+            "pattern": "^#[0-9a-f]{6}$",
+            "title": "Color",
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "color"
+        ],
+        "title": "Speaker",
+        "type": "object"
+      },
+      "Transcript": {
+        "description": "The whole transcript, compatible with the prototype's data model: words and speakers,\nno bubble (the UI groups the words, TR-FUN-310).\n\nRequirements: TR-TEC-210, TR-TEC-560, TR-FUN-310",
+        "properties": {
+          "device": {
+            "default": "",
+            "title": "Device",
+            "type": "string"
+          },
+          "duration": {
+            "minimum": 0.0,
+            "title": "Duration",
+            "type": "number"
+          },
+          "file": {
+            "title": "File",
+            "type": "string"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "revision": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "speakers": {
+            "items": {
+              "$ref": "#/components/schemas/Speaker"
+            },
+            "title": "Speakers",
+            "type": "array"
+          },
+          "words": {
+            "items": {
+              "$ref": "#/components/schemas/Word"
+            },
+            "title": "Words",
+            "type": "array"
+          }
+        },
+        "required": [
+          "file",
+          "duration",
+          "speakers",
+          "words"
+        ],
+        "title": "Transcript",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "Word": {
+        "description": "One word: text, start and end (s), probability, speaker, overlap zone, corrected.\n\nRequirements: TR-TEC-210",
+        "properties": {
+          "e": {
+            "minimum": 0.0,
+            "title": "E",
+            "type": "number"
+          },
+          "fx": {
+            "default": 0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Fx",
+            "type": "integer"
+          },
+          "id": {
+            "minimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "ov": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ov"
+          },
+          "p": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "P",
+            "type": "number"
+          },
+          "s": {
+            "minimum": 0.0,
+            "title": "S",
+            "type": "number"
+          },
+          "spk": {
+            "title": "Spk",
+            "type": "string"
+          },
+          "w": {
+            "title": "W",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "w",
+          "s",
+          "e",
+          "p",
+          "spk"
+        ],
+        "title": "Word",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Transcripteur",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/about": {
+      "get": {
+        "description": "The application, its libraries, system components and models.\n\nRequirements: TR-TEC-690, TR-TEC-800, TR-FUN-950",
+        "operationId": "getAbout",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/About"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get About",
+        "tags": [
+          "about"
+        ]
+      }
+    },
+    "/api/about/sbom.json": {
+      "get": {
+        "description": "The inventory as a CycloneDX file, downloaded.\n\nRequirements: TR-TEC-690, TR-FUN-950",
+        "operationId": "getSbom",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "application/vnd.cyclonedx+json": {}
+            },
+            "description": "CycloneDX 1.6 JSON"
+          }
+        },
+        "summary": "Get Sbom",
+        "tags": [
+          "about"
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Gethealth",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/api/jobs": {
+      "get": {
+        "description": "Every job, most recent first.\n\nRequirements: TR-TEC-270",
+        "operationId": "listJobs",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Job"
+                  },
+                  "title": "Response Listjobs",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Jobs",
+        "tags": [
+          "jobs"
+        ]
+      },
+      "post": {
+        "description": "Store the recording under the job's own directory and queue its processing, with the\nlanguage of the interface that sent it.\n\nRequirements: TR-TEC-220, TR-TEC-460, TR-FUN-170, TR-FUN-960",
+        "operationId": "createJob",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_createJob"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "413": {
+            "description": "The file is larger than the limit"
+          },
+          "415": {
+            "description": "The file holds no audio that can be read"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Job",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/api/jobs/{job_id}": {
+      "delete": {
+        "description": "Delete the job and all its files; a running job is stopped first.\n\nRequirements: TR-TEC-270",
+        "operationId": "deleteJob",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "No job has this id"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Job",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/api/jobs/{job_id}/audio": {
+      "get": {
+        "description": "The recording, playable by browsers, with HTTP Range support.\n\nRequirements: TR-TEC-250",
+        "operationId": "getAudio",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "audio/wav": {}
+            },
+            "description": "The recording"
+          },
+          "206": {
+            "description": "The requested byte range"
+          },
+          "404": {
+            "description": "No job has this id"
+          },
+          "409": {
+            "description": "The recording is not decoded yet"
+          },
+          "416": {
+            "description": "Invalid range"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Audio",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/api/jobs/{job_id}/cancel": {
+      "post": {
+        "description": "Ask the job to stop.\n\nRequirements: TR-TEC-230, TR-TEC-180",
+        "operationId": "cancelJob",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "No job has this id"
+          },
+          "409": {
+            "description": "The job is already finished"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Job",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/api/jobs/{job_id}/events": {
+      "get": {
+        "description": "The job's progress: current state first, then every change, until it is finished.\n\nRequirements: TR-TEC-230",
+        "operationId": "jobEvents",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {}
+            },
+            "description": "JobEvent objects as Server-Sent Events"
+          },
+          "404": {
+            "description": "No job has this id"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Job Events",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/api/jobs/{job_id}/export": {
+      "get": {
+        "description": "The transcript in one format, built from the saved transcript only, its fixed words in\n`lang`; `original` adds the machine transcript to the JSON export.\n\nRequirements: TR-TEC-260, TR-FUN-770, TR-FUN-960, TR-FUN-560",
+        "operationId": "exportTranscript",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "fmt",
+            "required": true,
+            "schema": {
+              "enum": [
+                "docx",
+                "txt",
+                "srt",
+                "vtt",
+                "json"
+              ],
+              "title": "Fmt",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "fr",
+              "enum": [
+                "fr",
+                "en"
+              ],
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "original",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Original",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {},
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {},
+              "application/x-subrip": {},
+              "text/plain": {},
+              "text/vtt": {}
+            },
+            "description": "The export file"
+          },
+          "404": {
+            "description": "No job has this id"
+          },
+          "409": {
+            "description": "The job is not done"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Transcript",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/api/jobs/{job_id}/transcript": {
+      "get": {
+        "description": "The current transcript.\n\nRequirements: TR-TEC-240",
+        "operationId": "getTranscript",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Transcript"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "No job has this id"
+          },
+          "409": {
+            "description": "The job is not done"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Transcript",
+        "tags": [
+          "jobs"
+        ]
+      },
+      "put": {
+        "description": "Replace the transcript (validated, atomic); answers the new revision.\n\nRequirements: TR-TEC-240, TR-TEC-520",
+        "operationId": "saveTranscript",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Transcript"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Saved"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "No job has this id"
+          },
+          "409": {
+            "description": "The job is not done, or the revision is not the current one"
+          },
+          "422": {
+            "description": "Invalid transcript"
+          }
+        },
+        "summary": "Save Transcript",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/api/models": {
+      "get": {
+        "description": "Every catalogue model, available or not, with the current choice of each role.\n\nRequirements: TR-TEC-370, TR-FUN-270",
+        "operationId": "listModels",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Models",
+        "tags": [
+          "models"
+        ]
+      }
+    },
+    "/api/models/current": {
+      "put": {
+        "description": "Choose the speech model of the next recordings; kept across restarts.\n\nRequirements: TR-FUN-270",
+        "operationId": "chooseModel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelChoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "No speech model of the catalogue has this key"
+          },
+          "409": {
+            "description": "The model is not present: it would need the internet"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Choose Model",
+        "tags": [
+          "models"
+        ]
+      }
+    },
+    "/api/models/language": {
+      "get": {
+        "description": "The language of the next recordings: `auto` (found by the server), `fr` or `en`.\n\nRequirements: TR-TEC-390, TR-FUN-180",
+        "operationId": "getLanguage",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LanguageSetting"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Language",
+        "tags": [
+          "models"
+        ]
+      },
+      "put": {
+        "description": "Force the language of the next recordings, or let the server find it (`auto`); kept\nacross restarts. Any other value is refused (422).\n\nRequirements: TR-TEC-390, TR-FUN-180",
+        "operationId": "chooseLanguage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LanguageSetting"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LanguageSetting"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Choose Language",
+        "tags": [
+          "models"
+        ]
+      }
+    },
+    "/api/settings": {
+      "get": {
+        "description": "What the UI needs: uncertainty threshold, largest upload; never a secret.\n\nRequirements: TR-TEC-280, TR-FUN-170",
+        "operationId": "getSettings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientSettings"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Settings",
+        "tags": [
+          "jobs"
+        ]
+      }
+    }
+  }
+}

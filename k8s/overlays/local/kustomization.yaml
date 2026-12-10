@@ -1,0 +1,30 @@
+# version: 3
+# path: k8s/overlays/local/kustomization.yaml
+# project: AyFondation/AyTranscriptor
+# requirements: TR-TEC-680
+# Description: local machine (Docker Desktop Kubernetes), CPU image.
+#   make image && make k8s-up   ->   http://localhost:8000
+#   LoadBalancer on Docker Desktop is published on localhost.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: transcripteur  # also applies to the optional component below
+
+resources:
+  - ../../base
+
+images:
+  - name: aytranscriptor
+    newTag: cpu
+
+patches:
+  - target: {kind: Service, name: transcripteur}
+    patch: |-
+      - op: replace
+        path: /spec/type
+        value: LoadBalancer
+
+# Confidentiality lockdown: uncomment and re-apply (make k8s-up) — blocks all outbound
+# traffic from the pod (the image already runs offline with its embedded models).
+# components:
+#   - ../../components/offline

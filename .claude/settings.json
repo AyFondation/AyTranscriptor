@@ -1,0 +1,96 @@
+{
+  "_comment_header": "File: .claude/settings.json | version: 3 | path: .claude/settings.json | project: AyFondation/AyTranscriptor | Claude Code permissions for AyTranscriptor (FastAPI + faster-whisper/WhisperX/pyannote). v2: reset from AyBomVulnScan — dropped Trivy/Grype/OSV, kubectl and docker entries; added read-only ffmpeg/ffprobe/nvidia-smi checks; .env and secrets kept unreadable (confidentiality); the Claude home deny narrowed to the credentials file so session memory stays readable. Evaluation order: deny > ask > allow. Keep commands bare (no &&, pipes, redirects) so the matcher resolves them.",
+
+  "model": "opus",
+
+  "permissions": {
+    "allow": [
+      "Bash(pytest:*)",
+      "Bash(ruff:*)",
+      "Bash(mypy:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(python -m ruff:*)",
+      "Bash(python -m mypy:*)",
+      "Bash(python -c:*)",
+      "Bash(python --version)",
+      "Bash(python3 --version)",
+
+      "Bash(pip show:*)",
+      "Bash(pip list:*)",
+      "Bash(pip freeze:*)",
+
+      "Bash(ffmpeg -version)",
+      "Bash(ffprobe -version)",
+      "Bash(ffprobe:*)",
+      "Bash(nvidia-smi)",
+
+      "Bash(ls:*)",
+      "Bash(tree:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(find:*)",
+      "Bash(file:*)",
+      "Bash(stat:*)",
+      "Bash(du:*)",
+      "Bash(diff:*)",
+      "Bash(pwd:*)",
+      "Bash(cd:*)",
+      "Bash(echo:*)",
+      "Bash(which:*)",
+      "Bash(date)",
+      "Bash(whoami)",
+      "Bash(uname:*)",
+
+      "Bash(sed -n:*)",
+
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git ls-files:*)",
+
+      "Bash(mkdir -p:*)",
+      "Bash(touch:*)",
+      "Bash(chmod +x:*)",
+
+      "Bash(make:*)",
+
+      "WebFetch(domain:huggingface.co)"
+    ],
+
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(rm -r:*)",
+      "Bash(sudo:*)",
+
+      "Bash(sed -i:*)",
+      "Bash(sed --in-place:*)",
+
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(git checkout -- :*)",
+      "Bash(git checkout .)",
+
+      "Bash(pip install:*)",
+      "Bash(pip uninstall:*)",
+
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+
+      "Read(**/secrets/**)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(/home/developer/.claude/.credentials.json)"
+    ],
+
+    "ask": []
+  }
+}

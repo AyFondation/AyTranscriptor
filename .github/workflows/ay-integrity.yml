@@ -1,0 +1,100 @@
+# version: 1
+# path: .github/workflows/ay-integrity.yml
+# project: AyFondation/ay-integrity
+# requirements: AYI-TEC-300, AYI-TEC-330, AYI-TEC-420
+# Description: continuous integration of ay-integrity (tools/ay-integrity/): static analysis
+#              (ruff, mypy --strict) and the tool's own gates (check, pytest, trace, report)
+#              on every supported Python version, with every optional toolchain installed so
+#              that no test is skipped (tsc, Chromium, graphviz, git, actionlint).
+
+name: ay-integrity
+
+on:
+  push:
+    paths:
+      - "tools/ay-integrity/**"
+      - ".github/workflows/ay-integrity.yml"
+  pull_request:
+    paths:
+      - "tools/ay-integrity/**"
+      - ".github/workflows/ay-integrity.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ay-integrity-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ACTIONLINT_VERSION: "1.7.7"
+  TYPESCRIPT_VERSION: "7.0.2"
+
+jobs:
+  gates:
+    name: gates (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]          # AYI-TEC-420.1
+    defaults:
+      run:
+        working-directory: tools/ay-integrity
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: tools/ay-integrity/pyproject.toml
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Install toolchain (graphviz, tsc, actionlint)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends graphviz
+          npm install -g "typescript@${TYPESCRIPT_VERSION}"
+          curl -fsSL "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin actionlint
+
+      - name: Install ay-integrity and its development extras
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+          python -m playwright install --with-deps chromium
+
+      - name: Check toolchain (no test may be skipped)
+        run: |
+          for c in dot tsc actionlint git ayintegrity; do command -v "$c"; done
+          python -c "import hatchling, jsonschema, mutmut, playwright.sync_api, tree_sitter_javascript"
+
+      - name: ruff                       # AYI-TEC-330.1
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+
+      - name: mypy --strict              # AYI-TEC-330.1 (strict set in pyproject.toml)
+        run: python -m mypy src tests
+
+      - name: ayintegrity check          # AYI-TEC-300.1
+        run: ayintegrity check
+
+      - name: pytest                     # AYI-TEC-300.1
+        run: python -m pytest -rs
+
+      - name: ayintegrity trace          # AYI-TEC-300.1 (matrix committed and up to date)
+        run: ayintegrity trace --check
+
+      - name: ayintegrity report         # AYI-TEC-300.1 (coverage gates, T040)
+        run: ayintegrity report
+
+      - name: actionlint
+        working-directory: .
+        run: actionlint .github/workflows/ay-integrity.yml

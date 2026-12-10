@@ -1,0 +1,25 @@
+# version: 4
+# path: k8s/components/offline/kustomization.yaml
+# project: AyFondation/AyTranscriptor
+# requirements: TR-TEC-680, TR-TEC-480
+# Description: optional lockdown, enabled from an overlay:
+#   - NetworkPolicy denying all egress from the pod (no data can leave);
+#   - TRANSCRIPTOR_OFFLINE=true, also set by the image: kept here so the lockdown holds
+#     with any image (TR-TEC-480.1).
+#   Enforcement needs a CNI that implements NetworkPolicy (e.g. Calico, Cilium);
+#   Docker Desktop's default networking ignores it — the offline flag still applies.
+#   v4: models are in the image (no "once models are in /models" step).
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+resources:
+  - networkpolicy.yaml
+
+patches:
+  - target: {kind: Deployment, name: transcripteur}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env
+        value:
+          - name: TRANSCRIPTOR_OFFLINE
+            value: "true"
